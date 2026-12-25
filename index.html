@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png"><meta name="theme-color" content="#effbf9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Guitarra"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Primeros acordes</title>
-<meta name="claude:search" content="Curso para aprender guitarra española en el móvil, de cero a nivel medio-alto. Ocho niveles tipo juego con tablatura, acordes, rasgueos, arpegios, flamenco, blues y armonía. Incluye afinador, metrónomo, círculo de quintas y canciones reales con sus acordes.">
+<meta name="claude:search" content="Curso para aprender guitarra española en el móvil, de cero a nivel medio-alto. Niveles tipo juego con tablatura, acordes, rasgueos, arpegios, sistema CAGED y teoría breve. Incluye afinador, metrónomo, círculo de quintas y canciones reales con sus acordes.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@500;700&family=Sora:wght@500;700;800&display=swap">
 <style>/* una columna de móvil: cabecera de racha, contenido, barra inferior */
@@ -116,6 +116,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px soli
 .tocable{position:relative;margin-top:10px}.tocable svg{margin:0;pointer-events:none}
 button.zona{position:absolute;padding:0;margin:0;border:0;border-radius:8px;background:transparent;box-shadow:none;touch-action:manipulation;-webkit-tap-highlight-color:color-mix(in srgb,var(--acc) 45%,transparent)}button.zona:active{background:color-mix(in srgb,var(--acc) 45%,transparent)}
 #err{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9;background:#7a1f2e;color:#fff;border-radius:12px;padding:12px;font-size:13px}
+
+.ex{font-weight:500;color:var(--fg);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:14px;padding:10px 14px;margin-top:8px;line-height:1.45}
+.sabias{background:color-mix(in srgb,#ffc93c 22%,var(--card));border-radius:16px;padding:14px 16px;margin-top:14px}.sabias b{font:700 15px var(--ft)}.sabias p{margin:4px 0 0}
+.animo{font:700 16px/1.35 var(--ft);margin-top:12px;text-align:center;text-wrap:balance}
+.frase{position:absolute;top:60%;left:18px;right:88px;z-index:1;background:#fff;color:#10303a;border-radius:18px;padding:9px 14px;font:700 14px/1.35 var(--tx);text-wrap:balance;box-shadow:0 8px 20px -10px #0008}
+.frase::before{content:"";position:absolute;top:-8px;left:50%;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+.slide .cara{top:20%;height:36%}
+@media(max-height:640px){.frase{display:none}}
+.msg .row{margin-top:10px}
 </style>
 <div class="w"><div class="top"><span class="big">Primeros acordes</span><span style="display:flex;gap:8px;align-items:center"><span id="stats"></span><label id="av" tabindex="0" role="button" aria-label="Poner mi foto">🙂<input id="foto" type="file" accept="image/*" hidden></label></span></div><main id="m"></main></div>
 <nav><button id="n0">Curso</button><button id="n1">Canciones</button><button id="n2">Afinador</button><button id="n3">Practicar</button><button id="n4">Ajustes</button></nav>
@@ -135,10 +144,10 @@ const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){ret
 const CH={Am:["x02210","002310"],E:["022100","023100"],Em:["022000","023000"],A:["x02220","001230"],D:["xx0232","000132"],Dm:["xx0231","000231"],C:["x32010","032010"],G:["320003","210003"],
 "D6/9":["200200","200300"],E7:["020100","020100"],A7:["x02020","002030"],D7:["xx0212","000213"],G7:["320001","320001"],B7:["x21202","021304"],Fmaj7:["xx3210","003210"],
 Cadd9:["x32033","021034"],Em7:["022033","012034"],Dsus4:["xx0233","000134"],Dsus2:["xx0230","000130"],A7sus4:["x02033","001034"],Asus2:["x02200","001200"],Esus4:["022200","023400"],
-"G/B":["x20003","020003"],"D/F#":["200232","T00132"],Cmaj7:["x32000","032000"],Am7:["x02010","002010"],Dm7:["xx0211","000211"],Bm7b5:["x2323x","013240"],
+"G/B":["x20003","020003"],"D/F#":["200232","T00132"],Cmaj7:["x32000","032000"],Am7:["x02010","002010"],Dm7:["xx0211","000211"],
 F:["133211","134211"],Bm:["x24432","013421"],"F#m":["244222","134111"],"C#m":["x46654","013421"],B:["x24442","012341"],"F#":["244322","134211"],"G#m":["466444","134111"],Cm:["x35543","013421"],
 E5:["022xxx","013000"],A5:["x022xx","001300"]};
-const GRUPOS=[["Abiertos",["Am","E","Em","A","D","Dm","C","G"]],["Séptimas",["E7","A7","D7","G7","B7","Am7","Dm7","Em7","Cmaj7","Fmaj7","Bm7b5"]],["Con color y bajos",["Cadd9","Dsus2","Dsus4","Asus2","Esus4","A7sus4","D6/9","G/B","D/F#"]],["Con cejilla de dedo",["F","Bm","F#m","C#m","B","F#","G#m","Cm"]],["Quintas",["E5","A5"]]];
+const GRUPOS=[["Abiertos",["Am","E","Em","A","D","Dm","C","G"]],["Séptimas",["E7","A7","D7","G7","B7","Am7","Dm7","Em7","Cmaj7","Fmaj7"]],["Con color y bajos",["Cadd9","Dsus2","Dsus4","Asus2","Esus4","A7sus4","D6/9","G/B","D/F#"]],["Con cejilla de dedo",["F","Bm","F#m","C#m","B","F#","G#m","Cm"]],["Quintas",["E5","A5"]]];
 /* rasgueos en corcheas: D abajo, U arriba, x golpe apagado, . nada */
 const RIT={negras:["Cuatro abajo","D.D.D.D."],balada:["Balada","D...D.DU"],pop:["Pop","D.DU.UDU"],corcheas:["Todo corcheas","DUDUDUDU"],vals:["Seis por ocho","D.DUDU"],reggae:["Contratiempo",".U.U.U.U"],rumba:["Rumba sencilla","D.xU.UxU"],apagado:["Con golpe apagado","D.xUD.xU"]};
 /* melodías de dominio público y ejercicios: [cuerda 0=1ª, traste] */
@@ -186,8 +195,7 @@ const SONGS=[
 {id:"jack",t:"Hit the Road Jack",a:"Ray Charles",v:7,rit:"apagado",bpm:86,s:[["Toda la canción","Am:4 G:4 F:4 E:4"]],n:"Es la cadencia andaluza, la misma bajada del flamenco."},
 {id:"flaca",t:"La Flaca",a:"Jarabe de Palo",v:7,rit:"rumba",bpm:88,s:[["Estribillo","F G Am D7"],["Estrofa, resumida","Am E7 D7 B7 E7 Am"]],n:"Acordes mayores y séptimas con aire latino."},
 {id:"rosas",t:"Rosas",a:"La Oreja de Van Gogh",v:7,rit:"pop",bpm:88,s:[["Intro","A C#m D A E"]],n:"Practica el salto de La a Do#m."},
-{id:"blues",t:"Blues de 12 compases en La",a:"Forma tradicional",v:7,rit:"corcheas",bpm:80,s:[["Vuelta completa","A7 A7 A7 A7 D7 D7 A7 A7 E7 D7 A7 E7"]],n:"Miles de canciones usan esta vuelta."},
-{id:"ii",t:"Vuelta II-V-I en Do",a:"Ejercicio de armonía",v:8,rit:"balada",bpm:72,s:[["Vuelta","Dm7 G7 Cmaj7 Cmaj7"],["Vuelta menor","Bm7b5 E7 Am7 Am7"]],n:"El movimiento básico del jazz y la bossa."}];
+{id:"blues",t:"Blues de 12 compases en La",a:"Forma tradicional",v:7,rit:"corcheas",bpm:80,s:[["Vuelta completa","A7 A7 A7 A7 D7 D7 A7 A7 E7 D7 A7 E7"]],n:"Miles de canciones usan esta vuelta."}];
 const p=(t,g)=>({y:"p",t,g}),q=(t,o,g)=>({y:"q",t,o,g}),tp=(t,a,x)=>({y:"t",t,a,...x}),ch=(c,t)=>({y:"ch",c,t}),cam=(a,b,meta)=>({y:"cam",a,b,meta}),rit=(r,bpm,t,c="Am")=>({y:"rit",r,bpm,t,c}),mel=(k,t)=>({y:"mel",k,t}),so=k=>({y:"so",k}),pr=(t,c,r,bpm)=>({y:"pr",t,c,r,bpm}),oi=(k,n,t)=>({y:"oi",k,n,t});
 const B=(...a)=>()=>board(...a),D=(...c)=>()=>`<div class="diags">${c.map(x=>diag(x)).join("")}</div>`,TB=(...a)=>()=>tab(...a);
 const N=[
@@ -233,7 +241,7 @@ const N=[
  {id:"rem",n:"Re menor",d:"El primo triste de Re.",k:"Dm",s:[ch("Dm"),cam("Dm","Am",20),pr("Vuelta en La menor","Am Dm E Am","negras",66),oi("mm",5)]},
  {id:"do",n:"Do mayor",d:"Estira los dedos.",k:"C",s:[p("De La menor a Do solo se mueve un dedo: el anular va de la 3ª a la 5ª cuerda.",D("Am","C")),ch("C","Arquea el índice para que la 1ª suene al aire."),cam("Am","C",25),so("rigby")]},
  {id:"sol",n:"Sol mayor",d:"El acorde grande.",k:"G",s:[ch("G","Corazón en la 6ª, índice en la 5ª y anular en la 1ª."),cam("G","C",15),cam("G","D",15),so("knock")]},
- {id:"cuatro",n:"Los cuatro mágicos",d:"Sol, Mi menor, Do y Re.",k:"G Em C D",s:[p("Con estos cuatro acordes se tocan cientos de canciones. Cambia solo el orden.",D("G","Em","C","D")),so("stand"),so("zombie"),so("riptide"),q("Riptide lleva cejilla en el traste 1. ¿Para qué sirve?",["Sube el tono sin cambiar las posturas","Afina la guitarra","Baja el volumen"])]}]},
+ {id:"cuatro",n:"Los cuatro mágicos",d:"Sol, Mi menor, Do y Re.",k:"G Em C D",s:[p("Con estos cuatro acordes se tocan cientos de canciones. Cambia solo el orden.",D("G","Em","C","D")),so("stand"),so("zombie"),so("riptide"),q("Gran Vía lleva cejilla en el traste 1. ¿Para qué sirve?",["Sube el tono sin cambiar las posturas","Afina la guitarra","Baja el volumen"])]}]},
 {n:"Ritmo y mano derecha",d:"Rasgueos, séptimas, cejilla y canciones de Aitana",l:[
  {id:"arriba",n:"Abajo y arriba",d:"Las corcheas.",k:"↓↑",s:[p("La mano no para nunca. Baja en el número y sube en la «y»: 1 y 2 y 3 y 4 y."),rit("corcheas",60,"Muñeca suelta, como si sacudieras agua."),rit("balada",64,"La mano sigue moviéndose aunque no toque."),q("¿Qué toca la mano en la «y»?",["Hacia arriba","Hacia abajo","Siempre para"])]},
  {id:"pop",n:"El rasgueo pop",d:"Abajo, abajo-arriba, arriba-abajo-arriba.",k:"↓ ↓↑ ↑↓↑",s:[p("Es el más útil. Fíjate en el tiempo 3: la mano baja pero no toca."),rit("pop",56),rit("pop",80,"Ahora más rápido."),pr("Con cambios","G Em C D","pop",70)]},
@@ -262,11 +270,10 @@ const N=[
  {id:"penta",n:"La pentatónica",d:"Cinco notas para improvisar.",k:"5",s:[p("Es la escala del rock y el blues. Cinco notas: La, Do, Re, Mi y Sol.",B([[5,5],[5,8],[4,5],[4,7],[3,5],[3,7],[2,5],[2,7],[1,5],[1,8],[0,5],[0,8]].map(([s,f])=>({s,f,t:nota(s,f)})),false,5)),mel("penta"),mel("frase"),tp("Toca un La en la 6ª cuerda",[5,5],{from:5})]},
  {id:"blues",n:"Blues de 12 compases",d:"La vuelta más tocada del mundo.",k:"12",s:[ch("B7","Se usa en blues en Mi."),so("blues"),p("Pon la base y prueba notas de la pentatónica encima. Pocas notas y con silencios. No hay notas prohibidas, solo unas que descansan mejor."),q("Blues en La: ¿cuáles son los tres acordes?",["A7, D7 y E7","A7, C7 y G7","A7, B7 y C7"])]},
  {id:"rosas",n:"Repertorio de aquí",d:"Rosas y repaso de cambios.",k:"ES",s:[cam("A","C#m",12),so("rosas"),so("flaca")]}]},
-{n:"Armonía y estilo propio",d:"Grados, círculo de quintas, jazz y composición",l:[
+{n:"Armonía y estilo propio",d:"Grados, círculo de quintas y composición",l:[
  {id:"mayor",n:"La escala mayor",d:"De dónde sale todo.",k:"T T s",s:[p("Do Re Mi Fa Sol La Si. La distancia siempre es tono, tono, semitono, tono, tono, tono, semitono. Un semitono es un traste."),mel("escC"),q("¿Cuántos trastes son un tono?",["Dos","Uno","Tres"]),q("Entre Mi y Fa hay…",["Un semitono","Un tono","Dos tonos"])]},
  {id:"grados",n:"Los grados",d:"Entiende cualquier canción.",k:"I IV V",s:[p("Numera la escala y pon un acorde en cada nota. En Do: I Do, ii Rem, iii Mim, IV Fa, V Sol, vi Lam. Los grados I, IV y V son mayores. ii, iii y vi, menores."),p("Let It Be empieza I-V-vi-IV. With or Without You también. Cambia el tono, no la idea.",D("C","G","Am","F")),q("En Sol mayor, ¿cuál es el V?",["Re","Do","Mi menor"]),q("I-V-vi-IV en Sol es…",["G D Em C","G C D Em","G Em D C"]),q("El vi de Do mayor es…",["La menor","Fa","Re menor"])]},
  {id:"circulo",n:"Círculo de quintas",d:"El mapa de los tonos.",k:"◯",s:[p("Cada paso a la derecha sube una quinta. Los vecinos de un tono son sus grados IV y V. Dentro está su relativo menor.",()=>circulo(0)),q("Vecinos de Do en el círculo:",["Fa y Sol","Re y Si","Mi y La"]),q("El relativo menor de Sol es…",["Mi menor","La menor","Si menor"]),q("Quieres bajar de Re a Do una canción. ¿Cuánto transportas?",["Dos semitonos","Un semitono","Cinco semitonos"])]},
- {id:"jazz",n:"Acordes de cuatro notas",d:"El II-V-I.",k:"maj7",s:[p("Añade una nota más y el acorde se vuelve elegante. Es el color de la bossa y el jazz.",D("Dm7","G7","Cmaj7","Am7")),ch("Cmaj7"),ch("Dm7","El índice pisa dos cuerdas."),ch("Am7"),so("ii"),oi("tipo",5)]},
  {id:"bajosn",n:"Bajos que caminan",d:"Acordes con barra y melodía con bajo.",k:"G/B",s:[p("G/B es Sol con el bajo en Si. Sirve para unir acordes: Do, Sol/Si, La menor. El bajo baja Do, Si, La.",D("C","G/B","Am")),ch("G/B"),ch("D/F#","La T es el pulgar por encima del mástil. También vale el corazón."),pr("Bajo que baja","C G/B Am G","balada",66),mel("bajos","Melodía y bajo a la vez. Ya tocas como dos guitarras.")]},
  {id:"oido",n:"Sacar canciones de oído",d:"Sin mirar la web.",k:"👂",s:[p("1. Busca la nota final de la canción: suele ser el tono. 2. Escucha el bajo y búscalo en la 6ª y la 5ª. 3. Decide si cada acorde es mayor o menor. 4. Prueba primero I, IV, V y vi."),oi("mm",6),oi("cual",6,"Ahora di qué acorde suena."),p("Reto: elige una canción de Aitana que no esté aquí. Saca los acordes y guárdala en Canciones.")]},
  {id:"componer",n:"Tu propia canción",d:"Reto final del curso.",k:"✎",s:[p("Escoge un tono. Usa sus grados I, IV, V y vi en el orden que quieras. Elige un rasgueo. Tararea encima."),p("Para el estribillo, cambia una cosa: el primer acorde, el ritmo o la fuerza."),{y:"comp"},p("Lo siguiente con un profesor: compases flamencos, afinaciones abiertas, lectura en partitura y piezas como Blackbird (The Beatles) o Tears in Heaven (Eric Clapton).")]}]}];
@@ -317,18 +324,268 @@ const TONO={id:"tono",n:"¿En qué tono está?",d:"Los acordes van en familia.",
  p("Un acorde de fuera no es un error. Muchas canciones lo usan para sorprender. En Mariposas, E7 no es de la familia de Do y por eso llama la atención.")]};
 const RUEDAS={id:"ruedas",n:"Las ruedas del pop",d:"Tres vueltas que oirás en todas partes.",k:"↻",s:[
  p("Una rueda son cuatro acordes que se repiten. Si reconoces la rueda, ya casi tienes la canción."),
- pr("Rueda 1: I V vi IV","C G Am F","pop",76),p("La usan With or Without You y el principio de Let It Be. Suena grande y abierta."),
+ pr("Rueda 1: I V vi IV","C G Am F","pop",76),p("La usan Let It Be de los Beatles al empezar, With or Without You de U2 y Love Story de Taylor Swift. Suena grande y abierta."),
  pr("Rueda 2: vi IV I V","Am F C G","pop",76),p("Son los mismos acordes, empezando por el menor. La usan Zombie y Save Tonight."),
- pr("Rueda 3: I vi IV V","C Am F G","pop",76),p("La clásica de los años 50. La usan Stand by Me y Perfect."),
+ pr("Rueda 3: I vi IV V","C Am F G","pop",76),p("La clásica de los años 50. La usan Stand by Me, Every Breath You Take de The Police y Perfect de Ed Sheeran."),
  oi("rueda",5,"¿Qué rueda suena? Pista: fíjate en los dos primeros acordes."),
  q("Rueda 1 en Sol mayor:",["G D Em C","G Em C D","Em C G D"]),
  p("Una cuarta, IV V iii vi, es la de Formentera. Con cejilla: Fa, Sol, Mi menor y La menor.",()=>`<div class="diags">${["F","G","Em","Am"].map(x=>diag(x)).join("")}</div>`)]};
 {const [fl,ar]=N.splice(6,2),L=id=>ar.l.find(x=>x.id===id);
  for(let i=1;i<6;i++)N[i].l.push(TEO[i]);
  const c=L("circulo").s,k=c.findIndex(x=>/transportas/.test(x.t||""));c[k]=q("¿Qué acorde no es vecino de Sol en el círculo?",["Fa","Do","Re"]);
- const u=L("componer").s;u[u.length-1]=p("Has terminado el camino principal. Si te apetece más, el nivel Extra tiene blues, flamenco y jazz. Y siempre puedes añadir canciones tuyas.");
- N.push({n:"Entiende lo que tocas",d:"Tonos, ruedas y canciones de oído",rid:"reto7",l:["mayor","grados"].map(L).concat(TONO,RUEDAS,["circulo","oido","componer"].map(L))},
- {n:"Otros estilos",d:"Blues, flamenco y jazz, si te apetece",rid:"reto6",extra:true,l:[...["ligados","penta","blues","rosas","andaluza","rasgueado"].map(id=>fl.l.find(x=>x.id===id)),L("jazz"),L("bajosn")]})}
+ const u=L("componer").s;u[u.length-1]=p("Has terminado el camino principal. ¡Enhorabuena! Ahora toca lo mejor: elige canciones que te gusten y añádelas en Canciones. Si te apetece algo distinto, el nivel Extra tiene blues y flamenco.");
+ globalThis.ROSAS=fl.l.find(x=>x.id==="rosas");globalThis.COMP=L("componer");N.push({n:"Entiende lo que tocas",d:"Tonos, ruedas y canciones de oído",rid:"reto7",l:["mayor","grados"].map(L).concat(TONO,RUEDAS,["circulo","oido"].map(L))},
+ {n:"Otros estilos",d:"Blues y flamenco, si te apetece",rid:"reto6",extra:true,l:[...["ligados","penta","blues","andaluza","rasgueado"].map(id=>fl.l.find(x=>x.id===id)),L("bajosn")]})}
+
+/* ---------- canciones: añadidas, década y curiosidad ---------- */
+SONGS.push(
+{id:"lovemedo",t:"Love Me Do",a:"The Beatles",v:3,rit:"negras",bpm:74,s:[["Estrofa","G C"]],n:"El primer single de los Beatles se toca con dos acordes. Así se empieza."},
+{id:"superestrella",t:"Superestrella",a:"Aitana",v:3,capo:4,rit:"pop",bpm:84,s:[["Estribillo","D:4 Em:4 G:4 D:4"]],n:"Con cejilla en el 4 suena en su tono."},
+{id:"granvia",t:"Gran Vía",a:"Quevedo y Aitana",v:3,capo:1,rit:"pop",bpm:80,s:[["Toda la canción","C Am Em D"]],n:"La misma vuelta de principio a fin."},
+{id:"beautiful",t:"Beautiful Things",a:"Benson Boone",v:3,capo:3,rit:"balada",bpm:76,s:[["Estribillo","G Em D C"]],n:"Empieza muy suave y guarda la fuerza para el estribillo."},
+{id:"boulevard",t:"Boulevard of Broken Dreams",a:"Green Day",v:3,capo:1,rit:"pop",bpm:80,s:[["Estrofa","Em:4 G:4 D:4 A:4"]],n:"Cambio cada dos tiempos. Empieza a 60 ppm."},
+{id:"birdsf",t:"Birds of a Feather",a:"Billie Eilish",v:3,capo:2,rit:"pop",bpm:88,s:[["Toda la canción","C Am Dm G"]],n:"Cuatro acordes de principio a fin. Toca ligero, sin apretar."},
+{id:"drivers",t:"drivers license",a:"Olivia Rodrigo",v:4,capo:3,rit:"balada",bpm:72,s:[["Estrofa, resumida","G Em C C"]],n:"Casi no hay que rasguear: deja sonar cada acorde."},
+{id:"twist",t:"Twist and Shout",a:"The Beatles",v:4,rit:"corcheas",bpm:92,s:[["Toda la canción","D:4 G:4 A"]],n:"Tres acordes y mucha energía. Es la misma vuelta que La Bamba, en otro tono."},
+{id:"sun",t:"Here Comes the Sun",a:"The Beatles",v:4,capo:7,rit:"pop",bpm:84,s:[["Estrofa","D D G A7"]],n:"La cejilla va muy arriba, en el traste 7. Por eso brilla tanto."},
+{id:"ophelia",t:"The Fate of Ophelia",a:"Taylor Swift",v:4,capo:5,rit:"pop",bpm:84,s:[["Estrofa","Dm Am C G"]],n:"Compárala con Blinding Lights: usa los mismos acordes."},
+{id:"blinding",t:"Blinding Lights",a:"The Weeknd",v:4,capo:3,rit:"corcheas",bpm:100,s:[["Toda la canción","Dm Dm Am Am C C G G"]],n:"Dos compases por acorde: tienes tiempo de sobra."},
+{id:"goodrid",t:"Good Riddance (Time of Your Life)",a:"Green Day",v:4,rit:"pop",bpm:84,s:[["Intro y estrofa","G G Cadd9 D"]],n:"Los dedos 3 y 4 casi no se mueven."},
+{id:"lovestory",t:"Love Story",a:"Taylor Swift",v:6,capo:2,rit:"pop",bpm:92,s:[["Estribillo","C G Am F"]],n:"Si el Fa aún no sale, usa Fmaj7."},
+{id:"dtmf",t:"DtMF",a:"Bad Bunny",v:6,capo:4,rit:"pop",bpm:80,s:[["Estribillo, resumido","F C F Dm C Am"]],n:"Buena para cambiar entre Fa y Do."},
+{id:"friends",t:"back to friends",a:"sombr",v:6,capo:4,rit:"balada",bpm:88,s:[["Toda la canción","Dm A F#m A"]],n:"El Re menor no es de la familia de La. Ese acorde de fuera le da el toque triste."},
+{id:"breath",t:"Every Breath You Take",a:"The Police",v:3,capo:1,rit:"corcheas",bpm:96,s:[["Estrofa, simplificada","G G Em Em C D G G"]],n:"Apoya un poco la palma junto al puente. Así suena corto, como en el disco."},
+{id:"gaviotas",t:"Cien gaviotas",a:"Duncan Dhu",v:6,rit:"pop",bpm:92,s:[["Estribillo, resumido","G Bm Em C"],["Estrofa, resumida","A Em C C"]],n:"Solo un acorde con cejilla de dedo."},
+{id:"chica",t:"Chica de ayer",a:"Nacha Pop",v:6,rit:"pop",bpm:84,s:[["Estrofa","Bm:4 Am:4 G Am:4 D:4 C"],["Estribillo, simplificado","G:4 D:4 C"]],n:"Empieza por el estribillo, que es más fácil."},
+{id:"besos",t:"Besos",a:"El Canto del Loco",v:6,rit:"pop",bpm:92,s:[["Estribillo","D Bm G A"],["Estrofa, resumida","D G A A"]],n:"El Si menor sale entre dos acordes fáciles."},
+{id:"eight",t:"Eight Days a Week",a:"The Beatles",v:4,rit:"pop",bpm:92,s:[["Estrofa","D E G D"]],n:"El Mi mayor no es de la familia de Re, y por eso sorprende."});
+const DATO={
+horse:[1972,"Mucha gente creyó que cantaba Neil Young. En 1972 le quitó el número 1 en Estados Unidos a una canción… de Neil Young."],
+rigby:[1966,"Ningún Beatle toca un instrumento en esta grabación. Suenan ocho instrumentos de cuerda: violines, violas y violonchelos."],
+achy:[1992,"Billy Ray Cyrus es el padre de Miley Cyrus."],
+birds:[1977,"Mucha gente cree que se llama «Don't Worry About a Thing». Es la frase que más se repite, pero no el título."],
+stand:[1961,"Volvió a las listas en 1986, 25 años después, gracias a la película Cuenta conmigo."],
+knock:[1973,"Bob Dylan la escribió para una película del Oeste: Pat Garrett y Billy the Kid."],
+riptide:[2013,"Vance Joy la empezó en 2008, la dejó a medias y la terminó en 2012. Se llama como un motel al que iba de niño con su familia."],
+zombie:[1994,"Dolores O'Riordan la escribió tras un atentado en Inglaterra en 1993. Es una canción contra la violencia."],
+perfect:[2017,"Ed Sheeran la escribió para Cherry, entonces su novia y hoy su mujer. Su hermano Matthew arregló la orquesta."],
+mariposas:[2022,"Es la versión en español de «farfalle», con la que Sangiovanni fue al festival de Sanremo en 2022."],
+angeles:[2023,"Es de alpha, el disco con el que Aitana se acercó al pop electrónico. Con una guitarra se convierte en otra canción."],
+quedarte:[2018,"Aitana la firma con dos miembros de Morat: Juan Pablo Villamil y Juan Pablo Isaza."],
+wonder:[1995,"El título viene de un disco de George Harrison, el guitarrista de los Beatles: Wonderwall Music."],
+bamba:[1958,"Es una canción tradicional de Veracruz, en México. Ritchie Valens la convirtió en rock con 17 años."],
+save:[1997,"Eagle-Eye Cherry es hermano, por parte de madre, de Neneh Cherry, la cantante de 7 Seconds."],
+rising:[1964,"The Animals la grabaron en una sola toma. Nadie sabe quién la compuso."],
+hallelujah:[1984,"Leonard Cohen tardó años en terminarla y escribió decenas de estrofas. Al principio casi nadie le hizo caso."],
+letitbe:[1970,"Paul McCartney soñó con su madre, Mary, que murió cuando él tenía 14 años. De ese sueño salió la canción."],
+atreves:[2015,"Los miembros de Morat se conocen desde los cinco años: iban al mismo colegio en Colombia."],
+formentera:[2021,"Nicki Nicole es de Rosario, en Argentina, la misma ciudad que Messi."],
+angeles2:[2023,"Es de alpha, el disco con el que Aitana se acercó al pop electrónico."],
+without:[1987,"Fue el primer número 1 de U2 en Estados Unidos. Son los mismos cuatro acordes toda la canción."],
+hotel:[1977,"Mientras la componían la llamaban «Mexican Reggae», reggae mexicano."],
+jack:[1961,"No la escribió Ray Charles, sino Percy Mayfield."],
+flaca:[1996,"Pau Donés se inspiró en Alsoris Guzmán, una modelo cubana que conoció en La Habana."],
+rosas:[2003,"Amaia Montero volvió al grupo y en 2026 hicieron juntos la gira del reencuentro."],
+blues:[0,"Los Beatles también usaban esta vuelta: las estrofas de Can't Buy Me Love son un blues de 12 compases."],
+lovemedo:[1962,"La grabaron tres veces con tres baterías distintos: Pete Best, Ringo Starr y Andy White."],
+superestrella:[2025,"Salió como single meses después que el disco, Cuarto Azul. Y acabó entre lo más escuchado de 2026 en España."],
+granvia:[2024,"Se llama como una de las calles más famosas de Madrid. Quevedo se crio en Gran Canaria."],
+beautiful:[2024,"Benson Boone tenía dos canciones a medias y las juntó. Por eso cambia tanto de la estrofa al estribillo."],
+boulevard:[2004,"Usa la misma progresión que Wonderwall. A Noel Gallagher, de Oasis, no le hizo ninguna gracia."],
+birdsf:[2024,"La hizo con su hermano Finneas, que la produjo en su estudio de casa. Fue la más escuchada de 2024 en Spotify."],
+drivers:[2021,"El motor que suena al principio es el del coche de su madre."],
+twist:[1963,"John Lennon estaba ronco y se dejó la voz en la primera toma. Intentaron otra, pero ya no pudo. Al final se le oye toser."],
+sun:[1969,"George Harrison la escribió en el jardín de su amigo Eric Clapton, después de un invierno muy largo."],
+ophelia:[2025,"Ophelia es un personaje de Hamlet, de Shakespeare, que acaba mal. Taylor Swift le inventa otro final."],
+blinding:[2019,"Es la canción más escuchada de la historia de Spotify. Suena a años 80 a propósito."],
+goodrid:[1997,"Al principio del disco se oye a Billie Joe equivocarse y volver a empezar. Lo dejaron tal cual."],
+lovestory:[2008,"Taylor Swift la escribió en unos 20 minutos, en el suelo de su habitación."],
+dtmf:[2025,"Son las iniciales de Debí Tirar Más Fotos. Ese disco fue el primero en español en ganar el Grammy a álbum del año."],
+friends:[2024,"sombr la escribió y la produjo él solo."],
+breath:[1983,"Suena romántica y se oye en bodas, pero Sting dice que habla de alguien que vigila y controla."],
+gaviotas:[1986,"Duncan Dhu son de San Sebastián, igual que La Oreja de Van Gogh."],
+chica:[1980,"La escribió Antonio Vega para el primer disco de Nacha Pop. Enrique Iglesias la versionó en 2002."],
+besos:[2005,"El Canto del Loco era el grupo de Dani Martín antes de cantar en solitario."],
+eight:[1964,"Fue de las primeras canciones pop que empiezan subiendo el volumen poco a poco."]};
+for(const x of SONGS)[x.e,x.cu]=DATO[x.id]||[0,""];
+const DMEL={himno:"Cuando se estrenó la Novena, en 1824, Beethoven ya estaba casi del todo sordo.",estrella:"La melodía es francesa. Mozart escribió doce variaciones sobre ella.",cumple:"En Estados Unidos tuvo derechos de autor hasta 2016. Por eso en muchas películas no la cantaban.",romance:"Se hizo famosa en 1952 con la película Juegos prohibidos, tocada por Narciso Yepes. Nadie sabe seguro quién la compuso."};
+
+/* ---------- los Beatles y otras referencias ---------- */
+const sa=(h,t)=>({y:"sa",h,t}),BE="Los Beatles también";
+const ins=(id,pos,...x)=>{const l=N.flatMap(n=>n.l).find(l=>l.id===id);l.s=[...l.s];l.s.splice(pos<0?l.s.length+1+pos:pos,0,...x)};
+const quita=(id,k)=>{const l=N.flatMap(n=>n.l).find(l=>l.id===id);l.s=l.s.filter(x=>!(x.y==="so"&&x.k===k))};
+const BEA=[
+["cuerdas",2,"John Lennon aprendió sus primeros acordes con su madre, Julia, que tocaba el banjo. Al principio usaba solo cuatro cuerdas de la guitarra."],
+["postura",3,"Paul McCartney es zurdo. Con guitarras para diestros no se apañaba, así que cambió las cuerdas de orden y tocó al revés."],
+["tab",3,"Ninguno de los Beatles sabía leer partituras. Aprendían de oído y mirando las manos de otros."],
+["pulso",2,"Ringo Starr es zurdo, pero tocaba una batería montada para diestros. Por eso sus ritmos suenan distintos."],
+["lam",1,"De niño, George Harrison llenaba los cuadernos del colegio de dibujos de guitarras."],
+["cambio1",1,"Antes de ser famosos, tocaban en Hamburgo durante horas, casi todas las noches. Así aprendieron a cambiar de acorde sin pensar."],
+["teo1",-1,"A Hard Day's Night empieza con un solo acorde. Es tan especial que se ha discutido durante décadas qué notas lleva."],
+["teo2",-1,"Paul McCartney soñó la melodía de Yesterday. Como aún no tenía letra, la cantaba diciendo «huevos revueltos»."],
+["septimas",1,"No sabían hacer un acorde: B7. Les dijeron que un hombre al otro lado de Liverpool lo conocía, y cogieron varios autobuses para que se lo enseñara."],
+["seis",1,"You've Got to Hide Your Love Away, de los Beatles, también se balancea en seis por ocho."],
+["pima",1,"Blackbird nació de una pieza de Bach que Paul y George practicaban de jóvenes. De un ejercicio puede salir una canción."],
+["componer",2,"Lennon y McCartney tenían un truco: si al día siguiente no recordaban la canción, es que no era lo bastante buena."]];
+for(const [id,pos,t] of BEA)if(id!=="componer")ins(id,pos,sa(BE,t));
+const B2=BEA.at(-1);COMP.s=[...COMP.s];COMP.s.splice(B2[1],0,sa(BE,B2[2]));
+quita("cuatro","stand");quita("cuatro","riptide");quita("capo","save");quita("sol","knock");
+ins("sol",-1,so("lovemedo"));ins("cuatro",1,so("superestrella"),so("granvia"));ins("cuatro",4,so("boulevard"));
+ins("cuatro",-1,sa("Una misma idea, muchas épocas","Cuatro acordes te llevan de Quevedo y Aitana a los 90 de The Cranberries y a los 2000 de Green Day."));
+ins("teo2",2,so("birdsf"));ins("arriba",3,so("drivers"));ins("pop",-1,so("twist"),so("beautiful"));
+ins("septimas",-1,so("sun"));ins("capo",-2,so("ophelia"),so("blinding"));ins("color",-2,so("goodrid"));
+ins("fa",-1,so("lovestory"),so("dtmf"));ins("sim",-1,so("breath"));ins("barras",-1,so("friends"));
+ROSAS.n="De los 80 a los 2000, en español";ROSAS.d="Nacha Pop, Duncan Dhu, El Canto del Loco y La Oreja.";ROSAS.k="80·90·00";
+ROSAS.s=[so("chica"),so("gaviotas"),so("besos"),cam("A","C#m",12),so("rosas")];
+{const l=N[5].l;l.splice(l.findIndex(x=>x.id==="teo5"),0,ROSAS)}
+/* rock de los 90 y 2000: quintas */
+{const l=N[3].l;l.splice(l.findIndex(x=>x.id==="teo3"),0,{id:"quintas",n:"Quintas: el rock de los 90",d:"Dos notas y mucha actitud.",k:"5",s:[
+ p("Una quinta son solo dos notas: la fundamental y la quinta. No lleva tercera, así que no es ni mayor ni menor. Se escribe con un 5: E5, A5.",()=>`<div class="diags">${diag("E5")}${diag("A5")}</div>`),
+ ch("E5","Toca solo las tres cuerdas graves."),ch("A5","De la 5ª a la 3ª. La 6ª no suena."),
+ pr("De E5 a A5, todo hacia abajo","E5 E5 A5 A5","corcheas",80),
+ sa("Los 90 y los 2000","Smells Like Teen Spirit de Nirvana, All the Small Things de blink-182 y American Idiot de Green Day están hechas con quintas. En tu guitarra de nailon suenan más suaves, pero la idea es la misma."),
+ sa(BE,"En 1968 los Beatles grabaron Helter Skelter, tan fuerte y sucia que mucha gente la considera abuela del rock duro."),
+ q("¿Por qué E5 no es mayor ni menor?",["Porque le falta la tercera","Porque es muy grave","Porque lleva cinco notas"])]})}
+
+/* ---------- CAGED ---------- */
+const cg=(t,r)=>({y:"cg",t,r});
+const FIVE=r=>()=>`<div class="diags">${caged(r).map(k=>diag(k)).join("")}</div>`;
+N.splice(7,0,{n:"CAGED: todo el mástil",d:"Cinco formas para tocar cualquier acorde",rid:"retoCG",l:[
+{id:"cg1",n:"Las cinco formas",d:"Ya las conoces: C, A, G, E y D.",k:"C A G E D",s:[
+ p("CAGED son cinco letras y cinco acordes que ya sabes: Do, La, Sol, Mi y Re. Cada uno tiene una forma distinta de mano.",()=>`<div class="diags">${["C","A","G","E","D"].map(c=>diag(c)).join("")}</div>`),
+ p("La idea: si subes una de esas formas por el mástil y pones el índice de cejilla, sale otro acorde. Con cinco formas tocas cualquier acorde mayor en cinco sitios."),
+ p("Ya lo has hecho sin saberlo. El Fa es la forma de Mi, subida un traste. El Si es la forma de La, subida dos.",()=>`<div class="diags">${["E","F","A","B"].map(c=>diag(c)).join("")}</div>`),
+ sa(BE,"En Here Comes the Sun, George Harrison toca la forma de Re con la cejilla en el traste 7. Suena un La. Eso ya es CAGED."),
+ q("¿De qué forma sale el Fa con cejilla?",["De la de Mi","De la de La","De la de Do"]),
+ q("¿Qué cambia al subir una forma por el mástil?",["El acorde que suena","La forma de la mano","El número de cuerdas de la guitarra"])]},
+{id:"cg2",n:"Formas de Mi y de La",d:"Las dos que más vas a usar.",k:"E · A",s:[
+ p("En la forma de Mi, el nombre del acorde está en la 6ª cuerda. En la forma de La, está en la 5ª. Por eso aprendiste esas dos cuerdas.",()=>`<div class="diags">${["C@E","C@A"].map(c=>diag(c)).join("")}</div>`),
+ p("Los dos son Do mayor. Uno tiene el Do en la 6ª, traste 8. El otro, en la 5ª, traste 3."),
+ ch("G@E","Sol con forma de Mi. Es tu Fa, dos trastes más arriba."),ch("D@A","Re con forma de La. El anular puede pisar las tres cuerdas a la vez."),
+ q("Forma de La con el índice en el traste 3. ¿Qué acorde es?",["Do","Sol","Re"]),
+ q("Quieres un Sol con forma de Mi. ¿Dónde va el índice?",["En el traste 3","En el traste 5","En el traste 2"])]},
+{id:"cg3",n:"Forma de Do",d:"Do se convierte en Re.",k:"C → D",s:[
+ p("Sube el Do abierto dos trastes. El índice hace de cejilla y los otros tres dedos copian la forma. Sale un Re.",()=>`<div class="diags">${["C","D@C"].map(c=>diag(c)).join("")}</div>`),
+ ch("D@C","Primero coloca la cejilla en las tres finas. Luego los otros tres dedos."),
+ p("El nombre está en la 5ª cuerda, bajo el meñique: traste 5, que es Re."),
+ q("Subes la forma de Do cuatro trastes. ¿Qué acorde sale?",["Mi","Fa","Re"])]},
+{id:"cg4",n:"Formas de Sol y de Re",d:"Las difíciles. Con probarlas basta.",k:"G · D",s:[
+ p("La forma de Sol estira mucho la mano. Casi nadie la toca entera: se usa un trozo. Conócela para completar el mapa.",()=>`<div class="diags">${["G","A@G"].map(c=>diag(c)).join("")}</div>`),
+ ch("A@G","La con forma de Sol. Si no llegas, toca solo las cuerdas 4ª, 3ª y 2ª, con el índice."),
+ p("La forma de Re usa las cuatro cuerdas finas. Suena brillante y va genial para adornar.",()=>`<div class="diags">${["D","E@D"].map(c=>diag(c)).join("")}</div>`),
+ ch("E@D","Mi con forma de Re. El nombre está en la 4ª cuerda, traste 2."),
+ q("¿En qué cuerda está el nombre del acorde en la forma de Re?",["En la 4ª","En la 6ª","En la 5ª"])]},
+{id:"cg5",n:"Un acorde, cinco sitios",d:"El mapa completo.",k:"×5",s:[
+ p("Aquí está Do mayor en cinco sitios. Fíjate en el orden de las formas al subir: C, A, G, E, D. Siempre va así, y después vuelve a empezar.",FIVE("C")),
+ p("Para otros acordes empiezas en otra letra, pero el orden no cambia. Re mayor abierto usa la forma D. La siguiente es C, luego A, G y E.",FIVE("D")),
+ cg("Elige un acorde y una forma. Busca dónde cae.","G"),
+ q("Vas subiendo por el mástil. Después de la forma de La viene…",["La de Sol","La de Mi","La de Do"]),
+ q("Después de la forma de Re viene…",["La de Do","La de La","Ninguna, se acaba"]),
+ p("En una guitarra española, a partir del traste 12 la caja estorba. Es normal que esas formas no salgan. No las necesitas.")]},
+{id:"cg6",n:"Para qué sirve de verdad",d:"Acordes cerca y dos guitarras.",k:"↔",s:[
+ p("Primera ventaja: tocar sin saltar. Estos tres acordes caen casi en el mismo sitio.",()=>`<div class="diags">${["D@A","G@E","A@E"].map(c=>diag(c)).join("")}</div>`),
+ pr("Twist and Shout, traste 3 a 7","D@A:4 G@E:4 A@E","corcheas",76),
+ p("Segunda ventaja: dos guitarras. Una toca los acordes abiertos y la otra los mismos acordes más arriba. Suena mucho más lleno. Pruébalo con tu profe."),
+ sa("De los 80 a los 2000","The Edge en U2, Oasis en los 90 o Coldplay en los 2000: en muchos grupos, una guitarra va por abajo y otra por arriba, con los mismos acordes."),
+ q("Dos guitarras tocan la misma canción. ¿Qué suena más lleno?",["Una abajo y otra arriba, mismos acordes","Las dos con la misma postura","Una sola tocando más fuerte"])]},
+COMP]});
+
+/* ---------- por qué está mal cada respuesta ---------- */
+const EXP={
+"De la 6ª a la 1ª, ¿cómo se llaman?":["Has cambiado La y Sol de sitio. Entre la 6ª y la 5ª va La. Truco: las dos de los extremos son Mi.","Faltaba empezar por Mi: la 6ª, la más gorda, es Mi. Y la 1ª, la más fina, también."],
+"¿Qué dedo es el 1?":["El pulgar no lleva número: va detrás del mástil. Se cuenta desde el índice.","El corazón es el 2. Se empieza a contar en el índice."],
+"¿Dónde pisas para que suene limpio?":["Si pisas encima del metal, el dedo apaga la cuerda. Ponlo justo antes.","Lejos del traste la cuerda no apoya bien y zumba. Tendrías que apretar mucho más."],
+"¿Dónde va el pulgar izquierdo?":["La boca es el agujero de la caja, y ahí toca la mano derecha. El pulgar izquierdo sujeta el mástil por detrás.","El puente está en la caja, donde se atan las cuerdas. La mano izquierda trabaja en el mástil."],
+"Si dos números están uno encima del otro, ¿qué haces?":["Los dos cuentan. En la tablatura, lo que está en la misma vertical suena en el mismo momento.","Tocarlos uno tras otro sería un arpegio. Para eso los números irían uno al lado del otro."],
+"¿Cuántos pulsos tiene un compás de 4/4?":["Tres pulsos es el 3/4, el del vals. El número de arriba te dice cuántos hay.","Ocho son las corcheas, que son medios pulsos: 1 y 2 y 3 y 4 y. Los pulsos son cuatro."],
+"Te equivocas a 90 ppm. ¿Qué haces?":["Si repites el fallo, la mano aprende el fallo. Baja el tempo hasta que salga limpio tres veces.","Más rápido se esconden los errores, no se arreglan. Primero lento, luego rápido."],
+"¿Qué acorde es Am?":["La mayor se escribe solo A. La m pequeña quiere decir menor.","A es La. Mi menor sería Em: E es Mi."],
+"¿Qué significa la ✕?":["La cuerda al aire se marca con ○. La ✕ es justo lo contrario: esa cuerda no suena.","La ✕ no habla de fuerza. Avisa de que esa cuerda se salta."],
+"¿Qué letra es Sol?":["La S no existe en este sistema. Las letras van de la A a la G, empezando en La.","D es Re. Cuenta desde A: La, Si, Do, Re, Mi, Fa, Sol. La séptima letra es la G."],
+"De La menor a Mi mayor, ¿qué cambia?":["Mira los dos dibujos: los dedos guardan la misma forma. Solo se mueve el bloque entero.","Si solo mueves el índice, los otros dos se quedan en La menor. Se mueven los tres a la vez."],
+"¿Cuántas notas distintas tiene un acorde básico?":["Suenan seis cuerdas, pero varias repiten nota. En Mi mayor solo hay Mi, Sol# y Si.","Con cinco notas ya sería un acorde con añadidos. El básico lleva tres."],
+"¿Qué nota decide si es mayor o menor?":["La fundamental solo da el nombre: Mi, La, Do… Lo de mayor o menor lo dice otra.","La quinta es igual en mayor y en menor. La que cambia es la tercera: baja un traste."],
+"Gran Vía lleva cejilla en el traste 1. ¿Para qué sirve?":["Para afinar están las clavijas. La cejilla acorta todas las cuerdas a la vez, y por eso todo suena más agudo.","El volumen depende de la mano derecha. La cejilla cambia el tono."],
+"Una canción empieza y termina en Em. ¿Cuál es su tono, casi seguro?":["Mi mayor se escribiría E, sin la m. Aquí la casa es menor.","E es Mi, no Sol. El acorde donde descansa da el nombre al tono: Em, Mi menor."],
+"Achy Breaky Heart empieza y descansa en A. ¿En qué tono está?":["La menor se escribe Am. A sola es La mayor.","Mi es el otro acorde de la canción, pero no es donde descansa. Descansa en La."],
+"¿Qué toca la mano en la «y»?":["Hacia abajo se toca en el número: 1, 2, 3, 4. Al volver, en la «y», la mano sube.","La mano no para nunca. Si no toca, pasa por el aire. En la «y» siempre va hacia arriba."],
+"¿A qué acorde suele llevar E7?":["A Do lo llevaría G7. Cuenta cuatro desde Mi: Mi, Fa, Sol, La.","A Fa lo llevaría C7. El acorde con 7 busca el que está cuatro notas más arriba: Mi, Fa, Sol, La."],
+"Tocas forma de La menor con cejilla en el 3. ¿Qué suena?":["Sería La menor sin cejilla. Cada traste sube medio tono: La#, Si, Do.","Te has quedado en el traste 2. Cuenta: 1 La#, 2 Si, 3 Do."],
+"¿Dónde van los acentos en 6/8?":["El 2 y el 4 son los acentos típicos del pop en 4/4. En 6/8 hay dos grupos de tres: 1-2-3 y 4-5-6.","Si todos pesan igual, no hay balanceo. Marca el primero de cada grupo de tres: el 1 y el 4."],
+"¿Por qué E5 no es mayor ni menor?":["Que sea grave no importa. Lo que decide mayor o menor es la tercera, y aquí no está.","El 5 no cuenta las notas: dice que solo hay fundamental y quinta."],
+"¿Qué acorde no es mayor ni menor?":["D sola es Re mayor: lleva su tercera, Fa#.","Dm es Re menor: lleva la tercera baja, Fa. En sus4 la tercera desaparece."],
+"¿Qué hace el 7 en E7?":["Para hacerlo menor habría que bajar la tercera. El 7 no la toca.","Al contrario: añade una nota, Re. Aunque levantes un dedo, el acorde tiene una nota más."],
+"¿Qué dedo toca la 2ª cuerda?":["El índice se queda en la 3ª. Cada dedo tiene su cuerda: i 3ª, m 2ª, a 1ª.","El anular toca la 1ª, la más fina. La 2ª es del corazón."],
+"¿Qué buscas con la araña?":["La velocidad llega sola cuando suena limpio. Si corres, aprendes a tocar sucio.","Se afina con las clavijas. La araña es gimnasia para los dedos."],
+"¿Entre qué notas hay solo un traste?":["Entre Sol y La está Sol#. Por eso hay dos trastes.","Entre Do y Re está Do#. Solo van pegadas Mi–Fa y Si–Do."],
+"Forma de Fa en el traste 3. ¿Qué acorde es?":["La está en el traste 5 de la 6ª cuerda. En el 3 está Sol.","Fa# es el traste 2. Uno más arriba está Sol."],
+"Y en el traste 5, ¿cuál es?":["Si está en el traste 7. Cuenta en la 6ª: Mi 0, Fa 1, Sol 3, La 5.","Sol está en el 3. Dos trastes más arriba está La."],
+"Forma de Si menor subida un traste. ¿Qué acorde es?":["Has bajado en vez de subir. Después de Si, un traste más arriba, viene Do.","El nombre es ese, pero la forma sigue siendo menor. Al deslizarla no cambia el tipo de acorde."],
+"¿Cuántos trastes son un tono?":["Un traste es un semitono, la mitad de un tono.","Tres trastes es tono y medio, como de La a Do."],
+"Entre Mi y Fa hay…":["Un tono serían dos trastes. Toca la 6ª al aire y luego el traste 1: ya es Fa.","Mi y Fa van pegadas. No hay ninguna nota entre ellas."],
+"En Sol mayor, ¿cuál es el V?":["Do es el IV. Cuenta: Sol 1, La 2, Si 3, Do 4, Re 5.","Mi menor es el vi. Te has pasado uno: Re es el quinto."],
+"I-V-vi-IV en Sol es…":["G C D Em es I-IV-V-vi. El segundo acorde tiene que ser el V: Re.","G Em D C es I-vi-V-IV. Mira el orden: después del I va el V, que es Re."],
+"El vi de Do mayor es…":["Fa es el IV: Do, Re, Mi, Fa. Sigue contando hasta seis.","Re menor es el ii. El sexto es La: Do, Re, Mi, Fa, Sol, La."],
+"G, C, D y Em. ¿De qué familia son?":["Re mayor lleva A, y aquí no está. Además, C no es de la familia de Re.","Do mayor lleva F, no D. Los tres mayores G, C y D solo coinciden en Sol."],
+"D, A, Bm y G, como With or Without You. ¿Qué tono es?":["La mayor llevaría E, y no aparece. G tampoco es de su familia.","En Sol mayor el La es menor, Am. Aquí es A mayor, así que es Re."],
+"Cómo te atreves, con cejilla, usa C, F, Am y G. ¿Qué familia es?":["Sol mayor no tiene F, tiene D. Los tres mayores C, F y G son de Do.","Fa mayor no tiene G mayor, sino Gm. C, F y G juntos solo están en Do."],
+"En una canción en La mayor aparece un acorde raro. ¿Cuál es?":["D es el IV de La. Es de la familia.","E es el V de La, el que más empuja hacia casa. También es de la familia."],
+"Rueda 1 en Sol mayor:":["G Em C D es la rueda 3: I-vi-IV-V. En la rueda 1, el segundo es el V: Re.","Em C G D es la rueda 2: empieza por el menor. La 1 empieza en casa: Sol."],
+"Vecinos de Do en el círculo:":["Re y Si no tocan a Do en el círculo. Los vecinos son el IV y el V: cuenta 4 y 5 desde Do.","Mi y La menor son grados de Do, pero no sus vecinos en el círculo. Los vecinos son Fa y Sol."],
+"El relativo menor de Sol es…":["La menor es el relativo de Do. Baja tres trastes desde Sol: Fa#, Fa, Mi.","Si menor es el relativo de Re. El de Sol está tres trastes más abajo: Mi."],
+"¿Qué acorde no es vecino de Sol en el círculo?":["Do sí es vecino: es el IV de Sol. Mira a su izquierda en el círculo.","Re sí es vecino: es el V de Sol. Está a su derecha."],
+"En tablatura, ¿qué es 0h2?":["Si pulsas dos veces, no es ligado. La h dice que la segunda nota la hace la mano izquierda sola.","Deslizar se escribe con una barra: 2/0. La h es de hammer, martillo."],
+"Blues en La: ¿cuáles son los tres acordes?":["Los grados del blues son I, IV y V. Desde La: La 1, Si 2, Do 3, Re 4, Mi 5.","Has cogido tres notas seguidas. Hay que coger la 1, la 4 y la 5: La, Re y Mi."],
+"En esta cadencia flamenca, ¿dónde descansa la música?":["Empieza en La menor, pero no se queda ahí. Escucha el final: el descanso es Mi.","Sol es solo un paso de la bajada. Sigue: Fa y Mi."],
+"¿De qué forma sale el Fa con cejilla?":["La forma de La tiene los tres dedos en fila en el mismo traste. Mira el Fa: 2, 3 y 4 están como en Mi.","La forma de Do es una escalera. Quita la cejilla del Fa e imagina el resto: es un Mi."],
+"¿Qué cambia al subir una forma por el mástil?":["La forma es lo único que no cambia. Por eso funciona el truco.","Siguen siendo las mismas cuerdas. Lo que cambia es la altura, y con ella el nombre del acorde."],
+"Forma de La con el índice en el traste 3. ¿Qué acorde es?":["Sol está en el traste 3, pero de la 6ª cuerda. En la forma de La se mira la 5ª.","Re está en el traste 5 de la 5ª cuerda. En el 3 está Do."],
+"Quieres un Sol con forma de Mi. ¿Dónde va el índice?":["En el 5 de la 6ª cuerda está La. Sol está dos trastes antes.","En el 2 de la 6ª está Fa#. Te falta uno."],
+"Subes la forma de Do cuatro trastes. ¿Qué acorde sale?":["Fa serían cinco trastes. Cuenta desde Do: Do#, Re, Re#, Mi.","Re son solo dos trastes. Sigue contando: Re# y Mi."],
+"¿En qué cuerda está el nombre del acorde en la forma de Re?":["La 6ª es la de las formas de Mi y de Sol. En la forma de Re, la 6ª ni se toca.","La 5ª es la de las formas de La y de Do. El Re abierto tiene su bajo en la 4ª."],
+"Vas subiendo por el mástil. Después de la forma de La viene…":["Te has saltado una. Lee la palabra: C, A, G, E, D. Después de A va la G, que es Sol.","La de Do va antes, no después. El orden al subir es C, A, G, E, D."],
+"Después de la forma de Re viene…":["Te has saltado una. Al acabar la palabra se empieza por la primera letra: C, que es Do.","No se acaba: es una rueda. Después de la D se vuelve a la C, una octava más arriba."],
+"Dos guitarras tocan la misma canción. ¿Qué suena más lleno?":["Con la misma postura suenan las mismas notas dos veces. Más arriba añades notas agudas y se reparten el espacio.","Más fuerte no es más lleno. Lo que llena es tener graves y agudos a la vez."]};
+N.forEach(n=>n.l.forEach(l=>l.s.forEach(x=>{if(x.y==="q")x.ex=EXP[x.t]})));
+
+/* ---------- ánimo ---------- */
+const FRASES={ini:[
+"Los primeros meses son los más duros. Luego la guitarra empieza a devolvértelo todo.",
+"Te duelen los dedos porque están aprendiendo. En unas semanas ni te acuerdas.",
+"Nadie nació sabiendo poner un Do. Todos sonamos fatal el primer día.",
+"Diez minutos hoy valen más que dos horas el domingo.",
+"El cambio que hoy no sale, mañana sale solo.",
+"Con dos acordes ya haces música de verdad.",
+"Suena regular. ¿Y qué? Ayer no sonaba.",
+"No tienes que tocar perfecto. Tienes que tocar otra vez.",
+"Hoy es lento y limpio. Rápido ya vendrá.",
+"Lo difícil es empezar, y eso ya lo has hecho."],
+mas:[
+"Mira atrás: hace unas semanas esto te parecía imposible.",
+"La guitarra no se acaba nunca. Eso es lo bueno.",
+"Una canción a medias también es una canción.",
+"Si te atascas, vuelve a una que te guste. Tocar también es disfrutar.",
+"El Fa le ha costado a todo el mundo. A ti también se te pasará.",
+"Tus manos ya saben más de lo que crees.",
+"Tocar para alguien da vergüenza una vez. Luego engancha.",
+"Las buenas guitarristas no fallan menos: lo intentan más veces.",
+"Cada canción nueva te enseña algo para la siguiente.",
+"Cierra los ojos y toca. Tus dedos se saben el camino."],
+fallo:[
+"Fallar aquí es gratis. Aprovecha.",
+"Respira, afloja los hombros y prueba otra vez.",
+"Cada error te dice qué mirar. Vas bien.",
+"Esto se atasca a todo el mundo. Dale una vuelta más."]};
+const TIPS=["Deja los dedos cerca de las cuerdas al soltar. Cuanto menos viajan, antes llegan.","Busca el dedo que menos se mueve y úsalo de guía para los demás.","Hazlo sin rasguear: solo coloca, aprieta, suelta y cambia. Diez veces, muy lento.","Coloca primero el dedo del bajo y deja caer los otros después.","Afloja el pulgar. Si aprietas mucho por detrás, los dedos no se mueven."];
+
+/* ---------- formas móviles: "D@A" es Re con forma de La ---------- */
+const FOR={C:["32010","043121",0],A:["02220","013331",9],G:["32000","431110",7],E:["022100","134211",4],D:["0232","001243",2]};
+const tr=x=>parseInt(x,36),RP={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function def(c){if(CH[c])return CH[c];const x=/^([A-G])@([CAGED])$/.exec(c);if(!x)return;const [r,,d]=[x[1]],[f0,dd,pc]=FOR[x[2]],n=(RP[r]-pc+12)%12;if(!n)return CH[x[2]];
+ const cu=[...f0].map(v=>(+v+n).toString(36)).join("");return [x[2]==="G"?cu+"x":cu.padStart(6,"x"),dd]}
+const subida=c=>(RP[c[0]]-FOR[c[2]][2]+12)%12;
+const caged=r=>[..."CAGED"].map(s=>r+"@"+s).sort((a,b)=>subida(a)-subida(b));
+const nm=c=>c.includes("@")?c[0]+" (forma "+c[2]+")":c;
 /* ---------- avisos de error visibles ---------- */
 function fallo(t){let e=$("err");if(!e){e=document.createElement("div");e.id="err";e.setAttribute("role","alert");document.body.append(e);e.onclick=()=>e.remove()}e.textContent="Error: "+t+" (haz una captura y toca para cerrar)"}
 addEventListener("error",e=>e.message&&fallo(e.message+" · "+(e.lineno||"")));
@@ -368,7 +625,7 @@ function pluck(...x){try{pulsa(...x)}catch(e){}}
 function pulsa(hz,t=0,v=.7,dur=2.2){const a=audio(),s=a.createBufferSource(),g=a.createGain(),w=Math.max(t,a.currentTime);s.buffer=cuerda(hz);g.gain.setValueAtTime(v,w);if(dur<2.2)g.gain.setTargetAtTime(0,w+dur,.03);s.connect(g).connect(a.destination);s.start(w);if(seq)seq.src.push(s)}
 function clic(...x){try{tic(...x)}catch(e){}}
 function tic(t,f){const a=audio(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f?1500:1000;g.gain.setValueAtTime(f?.35:.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.06)}
-const voces=c=>[...(CH[c]?.[0]||"")].map((x,i)=>x==="x"?null:[5-i,+x]).filter(Boolean);
+const voces=c=>[...(def(c)?.[0]||"")].map((x,i)=>x==="x"?null:[5-i,tr(x)]).filter(Boolean);
 function acorde(c,t=0,dir="D",capo=0,v=.32,dur=2.2,paso=.018){let n=voces(c);if(dir==="U")n=n.slice(-4).reverse();const w=t||ahora()+.02;n.forEach(([s,f],i)=>pluck(freq(s,f+capo),w+i*paso,v,dur))}
 const ahora=()=>{try{return audio().currentTime}catch(e){return performance.now()/1000}};
 function para(){if(!seq)return;clearInterval(seq.id);seq.to.forEach(clearTimeout);seq.src.forEach(s=>{try{s.stop()}catch(e){}});seq=null}
@@ -392,6 +649,9 @@ function pitch(b,sr){let rms=0;for(const v of b)rms+=v*v;if(Math.sqrt(rms/b.leng
 /* sigue una lista de notas; si se repite la misma, exige volver a pulsar */
 function seguidor(objetivo,acierta,otra){let hits=0,armado=true,piso=1,ult=0;return (hz,e)=>{piso=Math.min(piso*1.02,e);if(!armado&&(e>ult*1.35&&e>.01||e<.006))armado=true;ult=e;const o=objetivo();if(!o||!hz)return;const c=1200*Math.log2(hz/o.hz);
  if(Math.abs(c)<55){if(armado&&++hits>=2){hits=0;armado=true;if(acierta()===true){const n=objetivo();armado=!n||Math.abs(1200*Math.log2(n.hz/o.hz))>80}}}else{hits=0;otra?.(hz,o)}}}
+/* avisa solo si la misma nota equivocada se mantiene, para no marear */
+function firme(f){let n=0,ult="";return (hz,o)=>{const x=noteName(hz)+Math.round(Math.log2(hz));n=x===ult?n+1:1;ult=x;if(n===4)f(hz,o)}}
+function consejo(hz,meta,s){const d=Math.round(12*Math.log2(hz/meta)),a=Math.abs(d),t=a===1?"un traste":a+" trastes";return !d?"Casi es esa, pero está desafinada. Pasa un momento por el afinador.":a===12?`Es la nota correcta, pero ${d>0?"más aguda":"más grave"}. Comprueba que tocas la ${s+1}ª cuerda.`:a>5?`Oigo ${noteName(hz)} y busco ${noteName(meta)}. Seguramente suena otra cuerda: toca solo la ${s+1}ª.`:`Oigo ${noteName(hz)} y busco ${noteName(meta)}. Suena ${d>0?"aguda: baja":"grave: sube"} ${t}, hacia ${d>0?"la cabeza de la guitarra":"la caja"}. Y mira que sea la ${s+1}ª cuerda.`}
 /* ---------- dibujos ---------- */
 function board(marks=[],tap,from=1){const col=from===1,X=f=>f?46+(f-from+.5)*62:24,Y=s=>24+s*30,N5=[0,1,2,3,4].map(i=>from+i);let h=`<svg viewBox="0 0 360 214" role="img" aria-label="Mástil de guitarra, trastes ${from} a ${from+4}"><defs><linearGradient id="mad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a17"/><stop offset=".5" stop-color="#7a4a28"/><stop offset="1" stop-color="#43250f"/></linearGradient><linearGradient id="met"><stop offset="0" stop-color="#8d8d92"/><stop offset=".5" stop-color="#f4f4f6"/><stop offset="1" stop-color="#77777d"/></linearGradient></defs><rect x="44" y="6" width="314" height="188" rx="5" fill="url(#mad)"/>`;
  for(let i=0;i<34;i++){const y=10+i*5.4;h+=`<path d="M46 ${y}q${60+i*7%50} ${i%2?3:-3} 150 ${i%3-1}t160 ${(i*5)%4-2}" fill="none" stroke="${i%3?"#2a1508":"#a36b3f"}" stroke-width="${.5+i%4*.3}" opacity=".4"/>`}
@@ -415,16 +675,16 @@ function tab(notes,cur,fila=8){let out=`<div class="hoja">`;const g=fila%3===0?3
   out+=h+"</svg>"}
  return out+"</div>"}
 const RAIZ={C:"Do",D:"Re",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};
-function es(c){const x=/^([A-G])(#|b)?([^/]*)(?:\/(.+))?$/.exec(c);if(!x)return c;const T={"":" mayor",m:" menor","7":" séptima",m7:" menor séptima",maj7:" mayor séptima",m7b5:" semidisminuido",sus4:" sus4",sus2:" sus2","7sus4":" séptima sus4",add9:" con novena","6":" sexta","5":" quinta"};if(x[4]==="9")return RAIZ[x[1]]+" 6/9";return RAIZ[x[1]]+(x[2]||"")+(T[x[3]]??" "+x[3])+(x[4]?" con bajo en "+RAIZ[x[4][0]]+x[4].slice(1):"")}
-function diag(c,xl){if(!CH[c])return `<div class="dg"><b>${esc(c)}</b><small>sin dibujo</small></div>`;const [f,d]=CH[c],n=[...f].map(x=>x==="x"?-1:+x),mx=Math.max(...n),pos=n.filter(x=>x>0),b=mx>4?Math.min(...pos):1,X=i=>18+(cfg.zurda?5-i:i)*17,Y=k=>28+(k-b)*24;
+function es(c){if(c.includes("@"))return RAIZ[c[0]]+" mayor, forma de "+RAIZ[c[2]];const x=/^([A-G])(#|b)?([^/]*)(?:\/(.+))?$/.exec(c);if(!x)return c;const T={"":" mayor",m:" menor","7":" séptima",m7:" menor séptima",maj7:" mayor séptima",m7b5:" semidisminuido",sus4:" sus4",sus2:" sus2","7sus4":" séptima sus4",add9:" con novena","6":" sexta","5":" quinta"};if(x[4]==="9")return RAIZ[x[1]]+" 6/9";return RAIZ[x[1]]+(x[2]||"")+(T[x[3]]??" "+x[3])+(x[4]?" con bajo en "+RAIZ[x[4][0]]+x[4].slice(1):"")}
+function diag(c,xl){if(!def(c))return `<div class="dg"><b>${esc(c)}</b><small>sin dibujo</small></div>`;const [f,d]=def(c),n=[...f].map(x=>x==="x"?-1:tr(x)),mx=Math.max(...n),pos=n.filter(x=>x>0),b=mx>4?Math.min(...pos):1,X=i=>18+(cfg.zurda?5-i:i)*17,Y=k=>28+(k-b)*24;
  let h=`<svg viewBox="0 0 122 132" role="img" aria-label="${esc(es(c))}: ${f}">`;h+=b===1?`<rect x="16" y="24" width="89" height="4" rx="1" fill="currentColor"/>`:`<text x="0" y="45" font-size="12" font-weight="700" fill="currentColor">${b}</text>`;
  for(let k=0;k<=4;k++)h+=`<line x1="18" x2="103" y1="${28+k*24}" y2="${28+k*24}" stroke="var(--mute)" stroke-width="1"/>`;
  for(let i=0;i<6;i++)h+=`<line x1="${X(i)}" x2="${X(i)}" y1="28" y2="124" stroke="var(--mute)" stroke-width="${2-i*.2}"/>`+(n[i]<1?`<text x="${X(i)}" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${n[i]<0?"✕":"○"}</text>`:"");
  const uno=[...d].map((x,i)=>x==="1"&&n[i]>0?i:-1).filter(i=>i>=0),bar=uno.length>1&&n[uno[0]]===n[uno.at(-1)];
  if(bar){const a=Math.min(X(uno[0]),X(uno.at(-1)));h+=`<rect x="${a-7}" y="${Y(n[uno[0]])+5}" width="${Math.abs(X(uno.at(-1))-X(uno[0]))+14}" height="14" rx="7" fill="var(--acc)"/>`}
  n.forEach((v,i)=>{if(v>0)h+=`${bar&&d[i]==="1"?"":`<circle cx="${X(i)}" cy="${Y(v)+12}" r="8" fill="var(--acc)"/>`}${bar&&d[i]==="1"&&i!==uno[0]?"":`<text x="${X(i)}" y="${Y(v)+16}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on)">${d[i]}</text>`}`});
- return `<div class="dg${xl?" xl":""}"><b>${esc(c)}</b>${h}</svg><small>${esc(es(c))}</small></div>`}
-function dedos(c){const [f,d]=CH[c],nm={1:"Índice",2:"Corazón",3:"Anular",4:"Meñique",T:"Pulgar"},o={};[...d].forEach((x,i)=>{if(x!=="0"&&f[i]!=="x"&&f[i]!=="0")(o[x]=o[x]||[]).push([6-i,f[i]])});return Object.entries(o).map(([k,v])=>`<b>${nm[k]}</b>: ${v.length>1?"cejilla de la "+v[0][0]+"ª a la "+v.at(-1)[0]+"ª":v[0][0]+"ª cuerda"}, traste ${v[0][1]}`).join("<br>")}
+ return `<div class="dg${xl?" xl":""}"><b>${esc(nm(c))}</b>${h}</svg><small>${esc(es(c))}</small></div>`}
+function dedos(c){const [f,d]=def(c),nm={1:"Índice",2:"Corazón",3:"Anular",4:"Meñique",T:"Pulgar"},o={};[...d].forEach((x,i)=>{if(x!=="0"&&f[i]!=="x"&&f[i]!=="0")(o[x]=o[x]||[]).push([6-i,tr(f[i])])});return Object.entries(o).map(([k,v])=>`<b>${nm[k]}</b>: ${v.length>1?"cejilla de la "+v[0][0]+"ª a la "+v.at(-1)[0]+"ª":v[0][0]+"ª cuerda"}, traste ${v[0][1]}`).join("<br>")}
 const QUI=["C","G","D","A","E","B","F#","C#","G#","D#","A#","F"],QM=["Am","Em","Bm","F#m","C#m","G#m","D#m","A#m","Fm","Cm","Gm","Dm"],QE=["Do","Sol","Re","La","Mi","Si","Fa#","Do#","Sol#","Re#","La#","Fa"];
 function circulo(sel,tocar){let h=(tocar?`<div class="tocable">`:"")+`<svg class="circ" viewBox="0 0 320 320" role="group" aria-label="Círculo de quintas">`;const P=(r,a)=>[160+r*Math.sin(a),160-r*Math.cos(a)],arc=(r1,r2,i)=>{const a=(i-.5)*Math.PI/6,b=(i+.5)*Math.PI/6,[x1,y1]=P(r2,a),[x2,y2]=P(r2,b),[x3,y3]=P(r1,b),[x4,y4]=P(r1,a);return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`};
  for(let i=0;i<12;i++){const on=i===sel,vec=(i-sel+12)%12===1||(i-sel+12)%12===11,fill=on?"var(--acc)":vec?"color-mix(in srgb,var(--acc) 38%,var(--card))":"var(--card)",[x,y]=P(130,i*Math.PI/6),[u,v]=P(80,i*Math.PI/6);
@@ -435,7 +695,7 @@ function transp(c,n){return c.replace(/^([A-G])(#|b)?|\/([A-G])(#|b)?$/g,x=>{con
 const tira=r=>`<div class="tira" aria-label="Rasgueo">${[...r].map((x,i)=>`<span data-p="${i}">${({D:"↓",U:"↑",x:"✕",".":"·"})[x]}<small>${r.length===6?i+1:i%2?"y":i/2+1}</small></span>`).join("")}</div>`;
 /* reproductor de progresiones. o: {seqs:[[nombre,"Am G:4"]],rit,bpm,capo} */
 function toca(caja,o){let si=0,rk=o.rit,modo=o.modo||"todo",bpm=o.bpm,lista;const prep=()=>{const L=RIT[rk][1].length;lista=o.seqs[si][1].trim().split(/\s+/).flatMap(x=>{const i=x.lastIndexOf(":"),c=i>0?x.slice(0,i):x,n=i>0&&+x.slice(i+1)?+x.slice(i+1):L;return [[c,n]]})};
- const un=()=>{prep();const a0=lista[0][0],a1=(lista[1]||lista[0])[0];caja.innerHTML=`${o.seqs.length>1?`<div class="opt">${o.seqs.map((s,i)=>`<button data-q="${i}" aria-pressed="${i===si}">${esc(s[0])}</button>`).join("")}</div>`:`<small>${esc(o.seqs[0][0])}</small>`}<div class="acs">${lista.map(([c],i)=>`<span data-c="${i}">${esc(c)}</span>`).join("")}</div><div class="dosac"><div data-z="a">${diag(a0)}</div><div class="sig"><small>Después</small><div data-z="b">${diag(a1)}</div></div></div><div data-z="r">${tira(RIT[rk][1])}</div>
+ const un=()=>{prep();const a0=lista[0][0],a1=(lista[1]||lista[0])[0];caja.innerHTML=`${o.seqs.length>1?`<div class="opt">${o.seqs.map((s,i)=>`<button data-q="${i}" aria-pressed="${i===si}">${esc(s[0])}</button>`).join("")}</div>`:`<small>${esc(o.seqs[0][0])}</small>`}<div class="acs">${lista.map(([c],i)=>`<span data-c="${i}">${esc(nm(c))}</span>`).join("")}</div><div class="dosac"><div data-z="a">${diag(a0)}</div><div class="sig"><small>Después</small><div data-z="b">${diag(a1)}</div></div></div><div data-z="r">${tira(RIT[rk][1])}</div>
   <label class="ctl">Tempo<input type="range" min="40" max="140" value="${bpm}" data-z="v"><output>${bpm} ppm</output></label><div class="opt" style="margin-top:10px">${[["todo","Con guitarra"],["met","Solo metrónomo"]].map(([k,n])=>`<button data-m="${k}" aria-pressed="${modo===k}">${n}</button>`).join("")}</div><label class="campo">Rasgueo<select data-z="s">${Object.entries(RIT).map(([k,v])=>`<option value="${k}" ${k===rk?"selected":""}>${v[0]}</option>`).join("")}</select></label><button class="p" data-z="go">Tocar</button>`;
   const z=k=>caja.querySelector(`[data-z="${k}"]`);
   z("v").oninput=e=>{bpm=+e.target.value;if(seq)seq.bpm=bpm;caja.querySelector("output").textContent=bpm+" ppm"};
@@ -451,32 +711,41 @@ function acordeUI(caja,c,fin){const v=voces(c);let k=0;caja.innerHTML=`${diag(c,
  const z=x=>caja.querySelector(`[data-z="${x}"]`),msg=caja.querySelector(".msg"),cu=caja.querySelector(".cuerdas"),un=[...cu.children];z("o").onclick=()=>{stopMic();acorde(c)};z("n").onclick=()=>{stopMic();acorde(c,0,"D",0,.5,2.2,.45)};
  const pinta=()=>un.forEach((e,i)=>e.className=i<k?"ok":i===k?"on":"");
  z("m").onclick=()=>{if(mic){stopMic();z("m").textContent="Comprobar con el micro";msg.textContent="";return}k=0;cu.hidden=false;pinta();msg.className="msg";msg.textContent=`Pon el acorde y toca solo la ${v[0][0]+1}ª cuerda.`;
-  listen(seguidor(()=>v[k]&&{hz:freq(...v[k])},()=>{k++;pinta();if(k>=v.length){stopMic();msg.className="msg good";msg.innerHTML=`¡Todas limpias!<img class="mini" src="${PEG.bien}" alt="">`;z("m").textContent="Repetir";return}msg.textContent=`¡Bien! Ahora la ${v[k][0]+1}ª.`;return true}),t=>{msg.className="msg bad";msg.textContent=t}).then(()=>{if(mic)z("m").textContent="Parar micro"})};
+  listen(seguidor(()=>v[k]&&{hz:freq(...v[k])},()=>{k++;pinta();if(k>=v.length){stopMic();msg.className="msg good";msg.innerHTML=`¡Todas limpias!<img class="mini" src="${PEG.bien}" alt="">`;z("m").textContent="Repetir";return}msg.className="msg good";msg.textContent=`¡Bien! Ahora la ${v[k][0]+1}ª.`;return true},firme((hz,o)=>{const [s,f]=v[k],al=Math.abs(1200*Math.log2(hz/freq(s,0)))<55;msg.className="msg bad";msg.innerHTML=`<div class="ex">${f&&al?`La ${s+1}ª suena al aire: el dedo no llega a pisarla. Aprieta con la punta, pegado al traste ${f}.`:consejo(hz,o.hz,s)}</div>`})),t=>{msg.className="msg bad";msg.textContent=t}).then(()=>{if(mic)z("m").textContent="Parar micro"})};
  z("y").onclick=()=>{stopMic();st.ac[c]=1;save();fin()}}
 function cambioUI(caja,a,b,meta,fin){const key=[a,b].sort().join("⇄");let n=0,q=60,id=0;const fuera=()=>{clearInterval(id)};limpia.push(fuera);
  const pin=()=>{caja.innerHTML=`<div class="diags">${diag(a)}${diag(b)}</div><div class="crono">${q}s</div><p style="text-align:center">Meta: ${meta} cambios · Récord: ${st.rec[key]||0}</p><button class="enorme">Empezar</button><small>Pulsa el botón cada vez que logres un cambio limpio. Mejor con ayuda: alguien cuenta y tú tocas.</small><div class="msg" aria-live="polite"></div>`;caja.querySelector(".enorme").onclick=ini};
- const ini=()=>{n=0;q=60;const g=caja.querySelector(".enorme");g.textContent="0 cambios";g.onclick=()=>{n++;g.textContent=n+(n===1?" cambio":" cambios")+" · toca "+(n%2?b:a)};id=setInterval(()=>{q--;const c=caja.querySelector(".crono");if(!c)return fuera();c.textContent=q+"s";if(q<=0){fuera();const rec=n>(st.rec[key]||0);if(rec)st.rec[key]=n;gana(rec?5:2);q=60;pin();const e=caja.querySelector(".msg");e.className="msg "+(n>=meta?"good":"");e.innerHTML=`${n} cambios. ${n>=meta?"¡Meta conseguida!":rec?"Nuevo récord.":"Mañana irá mejor."}<img class="mini" src="${n>=meta?PEG.bien:PEG.aver}" alt="">`}},1000)};pin()}
+ const ini=()=>{n=0;q=60;const g=caja.querySelector(".enorme");g.textContent="0 cambios";g.onclick=()=>{n++;g.textContent=n+(n===1?" cambio":" cambios")+" · toca "+nm(n%2?b:a)};id=setInterval(()=>{q--;const c=caja.querySelector(".crono");if(!c)return fuera();c.textContent=q+"s";if(q<=0){fuera();const rec=n>(st.rec[key]||0);if(rec)st.rec[key]=n;gana(rec?5:2);q=60;pin();const e=caja.querySelector(".msg");e.className="msg "+(n>=meta?"good":"");e.innerHTML=`${n} cambios. ${n>=meta?"¡Meta conseguida!":(rec?"Nuevo récord, y aún puedes más.":"Un truco para la próxima:")+`<div class="ex">${azar(TIPS)}</div>`}<img class="mini" src="${n>=meta?PEG.bien:PEG.aver}" alt="">`}},1000)};pin()}
 const MM=[["Am","A"],["Em","E"],["Dm","D"]],TIPO={maj7:["Cmaj7"],"7":["G7","E7","A7"],m7:["Am7","Dm7"]};
-function oidoUI(caja,k,total,fin){let i=0,ok=0;const az=a=>a[Math.floor(Math.random()*a.length)];const una=()=>{para();let ops,sol,suena,larga;
-  if(k==="mm"){const par=az(MM);sol=Math.random()<.5?"Menor":"Mayor";suena=()=>acorde(par[sol==="Mayor"?1:0],0,"D",0,.4,2.2,.03);ops=["Mayor","Menor"]}
-  else if(k==="tipo"){const t=az(Object.keys(TIPO));const c=az(TIPO[t]);const nm={maj7:"Mayor séptima (suave)","7":"Séptima (tensión)",m7:"Menor séptima (cálido)"};sol=nm[t];ops=Object.values(nm);suena=()=>acorde(c,0,"D",0,.4,2.2,.05)}
-  else if(k==="casa"){sol=Math.random()<.5?"Menor":"Mayor";ops=["Mayor","Menor"];larga=1;const v=sol==="Mayor"?az(["C F G C","G C D G"]):az(["Am Dm E Am","Em Am B7 Em"]);suena=()=>vuelta(v)}
-  else if(k==="rueda"){const R={"I V vi IV":"C G Am F","vi IV I V":"Am F C G","I vi IV V":"C Am F G"};ops=Object.keys(R);sol=az(ops);larga=1;suena=()=>vuelta(R[sol])}
-  else{const L=["Am","C","G","F"];const c=az(L);sol=c;ops=L;suena=()=>{const t=ahora()+.05;acorde("C",t,"D",0,.35,.8);acorde(c,t+1.1,"D",0,.4,2.2,.03)}}
+const PORQ={mm:{Mayor:"Era mayor. La tercera está un traste más alta que en el menor, y por eso suena más abierto.",Menor:"Era menor. Solo cambia una nota: la tercera baja un traste. Por eso suena más oscuro."},
+ casa:{Mayor:"La casa era mayor. Fíjate solo en el último acorde: ahí descansa, y suena abierto.",Menor:"La casa era menor. Fíjate solo en el último acorde: ahí descansa, y suena más íntimo."},
+ tipo:{"Mayor séptima (suave)":"Era mayor séptima. La nota añadida roza la fundamental: suena suave, flotando, sin prisa.","Séptima (tensión)":"Era séptima. Se queda como a medias: parece pedir otro acorde detrás.","Menor séptima (cálido)":"Era menor séptima. Es menor, pero más dulce y relajado."},
+ rueda:{"I V vi IV":"Era I V vi IV: Do, Sol, La menor, Fa. Empieza en casa y el segundo acorde es mayor.","vi IV I V":"Era vi IV I V: La menor, Fa, Do, Sol. Empieza por el menor, así que arranca triste.","I vi IV V":"Era I vi IV V: Do, La menor, Fa, Sol. Empieza en casa y enseguida cae al menor."},
+ cual:{Am:"Era Am. Es el único menor de los cuatro: escucha cómo se oscurece.",C:"Era C, el mismo acorde. Si no notas ningún movimiento, es que no se ha movido de casa.",G:"Era G. Suena a pregunta: parece que quiere volver a Do.",F:"Era F. Se abre, como si la canción saliera de casa, pero sin tensión."}};
+function oidoUI(caja,k,total,fin){let i=0,ok=0;const una=()=>{para();let ops,sol,larga,pon;
+  if(k==="mm"){const par=azar(MM);sol=azar(["Menor","Mayor"]);ops=["Mayor","Menor"];pon=o=>acorde(par[o==="Mayor"?1:0],0,"D",0,.4,2.2,.03)}
+  else if(k==="tipo"){const nm={maj7:"Mayor séptima (suave)","7":"Séptima (tensión)",m7:"Menor séptima (cálido)"},el=Object.fromEntries(Object.keys(nm).map(t=>[nm[t],azar(TIPO[t])]));ops=Object.values(nm);sol=azar(ops);pon=o=>acorde(el[o],0,"D",0,.4,2.2,.05)}
+  else if(k==="casa"){const el={Mayor:azar(["C F G C","G C D G"]),Menor:azar(["Am Dm E Am","Em Am B7 Em"])};ops=["Mayor","Menor"];sol=azar(ops);larga=1;pon=o=>vuelta(el[o])}
+  else if(k==="rueda"){const R={"I V vi IV":"C G Am F","vi IV I V":"Am F C G","I vi IV V":"C Am F G"};ops=Object.keys(R);sol=azar(ops);larga=1;pon=o=>vuelta(R[o])}
+  else{ops=["Am","C","G","F"];sol=azar(ops);pon=o=>{const t=ahora()+.05;acorde("C",t,"D",0,.35,.8);acorde(o,t+1.1,"D",0,.4,2.2,.03)}}
   caja.innerHTML=`<small>${i+1} de ${total} · ${ok} aciertos</small><p>${k==="cual"?"Suena Do y luego otro acorde. ¿Cuál es el segundo?":"Escucha y elige."}</p><button class="ancho" data-z="o">▶ Escuchar</button><div class="path">${ops.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div><div class="msg" aria-live="polite"></div>`;
-  caja.querySelector("[data-z]").onclick=suena;let ya=false;caja.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(ya)return;ya=true;const y=b.dataset.o===sol,e=caja.querySelector(".msg");if(y)ok++;e.className="msg "+(y?"good":"bad");e.textContent=y?"¡Sí!":"Era: "+sol;if(!larga)suena();espera(()=>{++i<total?una():fin(ok)},1500)})};una()}
+  const sg=()=>++i<total?una():fin(ok);
+  caja.querySelector("[data-z]").onclick=()=>pon(sol);let ya=false;caja.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(ya)return;ya=true;const el=b.dataset.o,y=el===sol,e=caja.querySelector(".msg");if(y){ok++;e.className="msg good";e.textContent="¡Sí!";if(!larga)pon(sol);espera(sg,1300);return}
+   e.className="msg bad";e.innerHTML=`Casi. Mira por qué:<div class="ex">${PORQ[k][sol]}</div><div class="row"><button data-w="1">▶ El correcto</button><button data-w="0">▶ El que elegiste</button></div><button class="p" data-w="2">Entendido, seguir</button>`;e.querySelectorAll("[data-w]").forEach(w=>w.onclick=()=>w.dataset.w==="2"?sg():pon(w.dataset.w==="1"?sol:el))})};una()}
 /* varios acordes seguidos; para() los corta */
 function vuelta(l){para();seq={to:[],src:[],bpm:0};const yo=seq,t=ahora()+.05;l.split(" ").forEach((c,i)=>acorde(c,t+i*.95,"D",0,.35,.9));yo.to.push(setTimeout(()=>seq===yo&&para(),6000))}
 /* busca notas naturales en las cuerdas pedidas, trastes 0 a 5 */
-function notasUI(caja,cs,total,mal,fin){const pos=cs.flatMap(s=>[0,1,2,3,4,5].map(f=>nota(s,f))).filter((x,i,a)=>!x.includes("#")&&a.indexOf(x)===i);let i=0,cola=[],o,ya=false;
- const una=()=>{if(!cola.length){cola=baraja(pos);if(cola[0]===o&&cola.length>1)cola.push(cola.shift())}o=cola.shift();ya=false;pin();caja.querySelector(".msg").textContent=""};
- const pin=mk=>{caja.innerHTML=`<small>${Math.min(i+1,total)} de ${total}</small><h2>Busca: ${o}</h2>${board(mk||[],true)}<div class="msg" aria-live="polite"></div>`;caja.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(ya)return;const s=+b.dataset.s,f=+b.dataset.f,n=nota(s,f),en=cs.includes(s),ok=en&&n===o;setTimeout(()=>pluck(freq(s,f)),30);if(ok)ya=true;else mal();pin([{s,f,t:n}]);const e=caja.querySelector(".msg");e.className="msg "+(ok?"good":"bad");e.textContent=ok?"¡Sí!":en?"Eso es "+n+". Prueba otra vez.":"Busca en la "+cs.map(x=>x+1+"ª").join(" o la ")+" cuerda.";if(ok)espera(()=>++i<total?una():fin(),800)})};una()}
+function notasUI(caja,cs,total,mal,fin){const pos=cs.flatMap(s=>[0,1,2,3,4,5].map(f=>nota(s,f))).filter((x,i,a)=>!x.includes("#")&&a.indexOf(x)===i);let i=0,cola=[],o,ya=false,mals=0;
+ const una=()=>{if(!cola.length){cola=baraja(pos);if(cola[0]===o&&cola.length>1)cola.push(cola.shift())}o=cola.shift();ya=false;mals=0;pin();caja.querySelector(".msg").textContent=""};
+ const pin=mk=>{caja.innerHTML=`<small>${Math.min(i+1,total)} de ${total}</small><h2>Busca: ${o}</h2>${board(mk||[],true)}<div class="msg" aria-live="polite"></div>`;caja.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(ya)return;const s=+b.dataset.s,f=+b.dataset.f,n=nota(s,f),en=cs.includes(s),ok=en&&n===o;setTimeout(()=>pluck(freq(s,f)),30);if(ok)ya=true;else{mal();mals++}pin([{s,f,t:n}]);const e=caja.querySelector(".msg");e.className="msg "+(ok?"good":"bad");const lis=[0,1,2,3,4,5].map(x=>[nota(s,x),x]).filter(x=>!x[0].includes("#")).map(([a,x])=>a+(x?" en el "+x:" al aire")).join(", ");e.innerHTML=ok?"¡Sí!":`Casi. Mira por qué:<div class="ex">${!en?`Esa es la ${s+1}ª cuerda. Aquí buscamos solo en la ${cs.map(x=>x+1+"ª").join(" o la ")}: las gordas, abajo en el dibujo.`:mals<2?`Eso es ${n}. La cuerda al aire es ${nota(s,0)}: cuenta desde ahí. De Mi a Fa y de Si a Do hay un traste; entre las demás, dos.`:`Eso es ${n}. En esta cuerda van así: ${lis}.`}</div>`;if(ok)espera(()=>++i<total?una():fin(),800)})};una()}
 /* constructor: escribe las notas con su nombre correcto (Mib, no Re#) */
 const TIPOS={"":["Mayor",[[0,0,"fundamental"],[2,4,"tercera mayor"],[4,7,"quinta"]]],m:["Menor",[[0,0,"fundamental"],[2,3,"tercera menor"],[4,7,"quinta"]]],"7":["Séptima",[[0,0,"fundamental"],[2,4,"tercera mayor"],[4,7,"quinta"],[6,10,"séptima"]]],m7:["Menor 7",[[0,0,"fundamental"],[2,3,"tercera menor"],[4,7,"quinta"],[6,10,"séptima"]]],sus4:["sus4",[[0,0,"fundamental"],[3,5,"cuarta, en vez de tercera"],[4,7,"quinta"]]],add9:["add9",[[0,0,"fundamental"],[2,4,"tercera mayor"],[4,7,"quinta"],[1,14,"novena"]]]};
 function notasDe(r,k){const l="CDEFGAB",b=[0,2,4,5,7,9,11],i=l.indexOf(r);return TIPOS[k][1].map(([g,n,rol])=>{const j=(i+g)%7,d=((b[i]+n-b[j])%12+18)%12-6;return [RAIZ[l[j]]+(d>0?"#".repeat(d):"b".repeat(-d)),rol,48+b[i]+n]})}
 function consUI(caja,r,k){const un=()=>{const N3=notasDe(r,k),c=r+k;caja.innerHTML=`<div class="opt">${[..."CDEFGAB"].map(x=>`<button data-r="${x}" aria-pressed="${x===r}" style="flex:1 1 60px">${RAIZ[x]}</button>`).join("")}</div><div class="opt" style="margin-top:8px">${Object.entries(TIPOS).map(([x,v])=>`<button data-t="${x}" aria-pressed="${x===k}">${v[0]}</button>`).join("")}</div><h2 style="margin-top:16px">${c} · ${es(c)}</h2><div class="acs">${N3.map(([n,rol])=>`<span>${n} <small>${rol}</small></span>`).join("")}</div>${CH[c]?`<div class="diags">${diag(c)}</div>`:"<p><small>Esta postura no está en el curso, pero puedes oír sus notas.</small></p>"}<button class="ancho" data-z="o">▶ Oír</button>`;
   const son=()=>{const t=ahora()+.03;N3.forEach(([,,mi],i)=>pluck(440*2**((mi-69)/12),t+i*.28,.35));N3.forEach(([,,mi],i)=>pluck(440*2**((mi-69)/12),t+N3.length*.28+.25+i*.02,.3))};
   caja.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{r=b.dataset.r;un()});caja.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{k=b.dataset.t;un()});caja.querySelector("[data-z]").onclick=son};un()}
+function cagedUI(caja,r,f){const un=()=>{const c=r+"@"+f,n=subida(c);caja.innerHTML=`<div class="opt">${[..."CDEFGAB"].map(x=>`<button data-r="${x}" aria-pressed="${x===r}" style="flex:1 1 60px">${RAIZ[x]}</button>`).join("")}</div><h3>Forma</h3><div class="opt">${[..."CAGED"].map(x=>`<button data-f="${x}" aria-pressed="${x===f}" style="flex:1 1 50px">${x}</button>`).join("")}</div>${diag(c,true)}<p style="text-align:center">${n?`La forma de ${RAIZ[f]}, ${n===1?"un traste":n+" trastes"} más arriba.`:"Es el acorde abierto, sin cejilla."}${n>8?" En guitarra española queda muy arriba.":""}</p><button class="ancho" data-z="o">▶ Oír</button><h3>${RAIZ[r]} mayor de abajo arriba</h3><div class="diags">${caged(r).map(k=>diag(k)).join("")}</div>`;
+  caja.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{r=b.dataset.r;un()});caja.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{f=b.dataset.f;un()});caja.querySelector("[data-z]").onclick=()=>acorde(c,0,"D",0,.35,2.2,.05)};un()}
 function meloUI(caja,k,fin){const [tit,T,fila,esp]=MEL[k];let i=0,ver=false,cool=0;const simple=T.every(e=>!Array.isArray(e[0])&&typeof e[1]==="number");
  const uno=(e,t=0,v)=>evs(e).forEach(([s,f])=>{const [a,b]=String(f).match(/\d+/g).map(Number);pluck(freq(s,a),t,v);if(b!=null)pluck(freq(s,b),(t||ahora())+.22,.45)});
  const adv=()=>{if(++i<T.length){pinta();return true}stopMic();para();fin()};
@@ -484,7 +753,7 @@ function meloUI(caja,k,fin){const [tit,T,fila,esp]=MEL[k];let i=0,ver=false,cool
   caja.innerHTML=`<small>${tit} · nota ${i+1} de ${T.length}</small><h2>${e.map(([s,f])=>`${s+1}ª ${f===0?"al aire":typeof f==="string"?f:"traste "+f}`).join(" + ")}</h2>${tab(T,i,fila||8)}${ver?board(e.map(([s],j)=>({s,f:fs[j],t:fs[j]||"0"})),false,from):""}<button data-z="v" class="ancho">${ver?"Ocultar mástil":"Ver en el mástil"}</button><div class="msg" aria-live="polite">${mic?"Te escucho…":""}</div><div class="row"><button data-z="o">Oír nota</button><button data-z="t">Oír todo</button>${simple?`<button data-z="m">${mic?"Parar micro":"Escúchame"}</button>`:""}</div><button class="p" data-z="k">Ya la he tocado</button>`;
   const z=x=>caja.querySelector(`[data-z="${x}"]`);z("v").onclick=()=>{ver=!ver;pinta()};z("o").onclick=()=>uno(T[i]);z("k").onclick=()=>{if(Date.now()-cool<250)return;cool=Date.now();adv()};
   z("t").onclick=()=>{if(seq){para();pinta();return}stopMic();const c0=i;i=0;pinta();let kk=0;reloj(esp?88:62,(n,t)=>{const j=esp?n:n;if(j>=T.length){if(j>T.length+2){const s=seq;setTimeout(()=>{if(seq===s){para();i=c0;pinta()}},300);return false}return}uno(T[j],t,.6)},n=>{if(n<T.length){i=n;pinta();const b=z("t");}const b=caja.querySelector('[data-z="t"]');if(b)b.textContent="Parar"})};
-  if(simple)z("m").onclick=()=>{if(mic){stopMic();pinta();return}listen(seguidor(()=>T[i]&&{hz:freq(...T[i])},adv,(hz,o)=>{const e=caja.querySelector(".msg");if(e)e.textContent="Oigo "+noteName(hz)+", busco "+noteName(o.hz)}),t=>{const e=caja.querySelector(".msg");if(e)e.textContent=t}).then(()=>{if(mic)pinta()})}};
+  if(simple)z("m").onclick=()=>{if(mic){stopMic();pinta();return}listen(seguidor(()=>T[i]&&{hz:freq(...T[i])},adv,firme((hz,o)=>{const e=caja.querySelector(".msg");if(e)e.innerHTML=`<div class="ex">${consejo(hz,o.hz,T[i][0])}</div>`})),t=>{const e=caja.querySelector(".msg");if(e)e.textContent=t}).then(()=>{if(mic)pinta()})}};
  pinta()}
 /* ---------- navegación ---------- */
 let view=0,limpia=[],nivel=Math.max(0,N.findIndex((_,i)=>LECS.some(l=>l.niv===i&&!st.done.includes(l.id)))),turno=0;
@@ -494,43 +763,49 @@ function go(v){corta();view=v;[0,1,2,3,4].forEach(i=>$("n"+i).setAttribute("aria
 function abre(titulo,html,vuelta){corta();stats();m.innerHTML=`<div class="cab"><button id="atras" aria-label="Volver">‹</button><b class="big">${titulo}</b></div><div class="card" id="caja">${html||""}</div>`;$("atras").onclick=vuelta;window.scrollTo(0,0);return $("caja")}
 /* ---------- curso ---------- */
 function home(){const L=LECS.filter(l=>l.niv===nivel),next=L.findIndex(l=>!st.done.includes(l.id));document.body.classList.add("enfeed");
- m.innerHTML=`<div class="nivs" role="group" aria-label="Niveles">${N.map((n,i)=>`<button data-n="${i}" aria-label="${n.extra?"Extra":"Nivel "+(i+1)}: ${n.n}" aria-current="${i===nivel}" class="${LECS.every(l=>l.niv!==i||st.done.includes(l.id))?"ok":""}">${n.extra?"＋":i+1}</button>`).join("")}</div><div class="feed" id="feed">${L.map((l,i)=>{const ok=st.done.includes(l.id),lock=!N[nivel].extra&&i>0&&!st.done.includes(L[i-1].id)&&!ok;return `<section class="slide g${(i+nivel)%6}"><div class="deco" aria-hidden="true">${l.k}</div><img class="cara" src="${!st.done.length&&i===0?PEG.hola:l.reto?PEG.crack:CARA}" alt="Tu profe"><div class="pie"><span class="tag">${N[nivel].extra?"Extra":"Nivel "+(nivel+1)} · ${N[nivel].n}</span> <span class="tag">${i+1} de ${L.length}${ok?" · hecha":""}</span><h2>${l.n}</h2><p>${l.d}</p><button class="p" data-l="${l.id}" ${lock?"disabled":""}>${lock?"Termina la anterior":ok?"Repetir":"Empezar"}</button></div></section>`}).join("")}</div><div class="rail"><span>${IC.fire}<b>${racha()}</b>racha</span><span>${IC.star}<b>${st.xp}</b>puntos</span><button id="rf" aria-label="Poner mi foto">${$("av").style.backgroundImage?"":"🙂"}</button><span>mi foto</span></div>`;
+ m.innerHTML=`<div class="nivs" role="group" aria-label="Niveles">${N.map((n,i)=>`<button data-n="${i}" aria-label="${n.extra?"Extra":"Nivel "+(i+1)}: ${n.n}" aria-current="${i===nivel}" class="${LECS.every(l=>l.niv!==i||st.done.includes(l.id))?"ok":""}">${n.extra?"＋":i+1}</button>`).join("")}</div><div class="feed" id="feed">${L.map((l,i)=>{const ok=st.done.includes(l.id),lock=!N[nivel].extra&&i>0&&!st.done.includes(L[i-1].id)&&!ok;return `<section class="slide g${(i+nivel)%6}"><div class="deco" aria-hidden="true">${l.k}</div><div class="frase">${FRASES[nivel<3?"ini":"mas"][(i+nivel*3+new Date().getDate())%10]}</div><img class="cara" src="${!st.done.length&&i===0?PEG.hola:l.reto?PEG.crack:CARA}" alt="Tu profe"><div class="pie"><span class="tag">${N[nivel].extra?"Extra":"Nivel "+(nivel+1)} · ${N[nivel].n}</span> <span class="tag">${i+1} de ${L.length}${ok?" · hecha":""}</span><h2>${l.n}</h2><p>${l.d}</p><button class="p" data-l="${l.id}" ${lock?"disabled":""}>${lock?"Termina la anterior":ok?"Repetir":"Empezar"}</button></div></section>`}).join("")}</div><div class="rail"><span>${IC.fire}<b>${racha()}</b>racha</span><span>${IC.star}<b>${st.xp}</b>puntos</span><button id="rf" aria-label="Poner mi foto">${$("av").style.backgroundImage?"":"🙂"}</button><span>mi foto</span></div>`;
  const rf=$("rf");rf.style.backgroundImage=$("av").style.backgroundImage;rf.onclick=()=>$("foto").click();
  const f=$("feed");if(next>0)f.scrollTop=next*f.clientHeight;const nb=m.querySelector('.nivs [aria-current="true"]');m.querySelector(".nivs").scrollLeft=nb.offsetLeft-160;
  m.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{nivel=+b.dataset.n;home()});
  m.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>lesson(b.dataset.l))}
+const azar=a=>a[Math.floor(Math.random()*a.length)];
 const baraja=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function pasos(l){if(!l.reto)return l.s;const pq=baraja(N[l.niv].l.flatMap(x=>x.s).filter(x=>x.y==="q"||x.y==="t")).slice(0,6);const acs=[...new Set(N[l.niv].l.flatMap(x=>x.s).filter(x=>x.y==="ch").map(x=>x.c))];return [...pq,...baraja(acs).slice(0,3).map(c=>({y:"q",t:"¿Qué acorde es este?",o:[es(c),...baraja(Object.keys(CH).filter(k=>k!==c)).slice(0,2).map(es)],g:()=>diag(c).replace(/<b>.*?<\/b>/,"").replace(/<small>.*?<\/small>/,"").replace(/aria-label="[^"]*"/,'aria-label="Diagrama de acorde"')}))]}
+function pasos(l){if(!l.reto)return l.s;const pq=baraja(N[l.niv].l.flatMap(x=>x.s).filter(x=>x.y==="q"||x.y==="t")).slice(0,6);const acs=[...new Set(N[l.niv].l.flatMap(x=>x.s).filter(x=>x.y==="ch").map(x=>x.c))];return [...pq,...baraja(acs).slice(0,3).map(c=>{const mal=baraja(Object.keys(CH).filter(k=>k!==c&&def(c)[0]!==CH[k][0])).slice(0,2);return {y:"q",t:"¿Qué acorde es este?",o:[es(c),...mal.map(es)],ex:mal.map(k=>`Has elegido ${es(k)}, que se pone así. Compáralo con el dibujo de arriba: mira qué cuerdas pisa cada dedo.<div class="diags">${diag(k)}</div>`),g:()=>diag(c).replace(/<b>.*?<\/b>/,"").replace(/<small>.*?<\/small>/,"").replace(/aria-label="[^"]*"/,'aria-label="Diagrama de acorde"')}})]}
 function lesson(id){const l=LECS.find(x=>x.id===id),S=pasos(l);let k=0,errs=0;
  const sig=()=>{corta();++k<S.length?paso():win(l,errs)};
  const paso=()=>{const s=S[k];corta();stats();const T=t=>t?`<p>${t}</p>`:"";m.innerHTML=`<div class="cab"><button id="atras" aria-label="Salir de la lección">✕</button><div class="prog" role="progressbar" aria-valuenow="${k}" aria-valuemax="${S.length}"><i style="width:${k/S.length*100}%"></i></div><small>${k+1}/${S.length}</small></div><div class="card"><div id="caja"></div></div>`;$("atras").onclick=()=>go(0);window.scrollTo(0,0);const c=$("caja");
+  const sigue=()=>{const b=document.createElement("button");b.className="p";b.id="nx";b.textContent="Entendido, seguir";b.onclick=sig;c.append(b);c.parentNode.querySelector(".sec")?.remove()};
   const salta=(t="Seguir")=>{const b=document.createElement("button");b.className="sec";b.textContent=t;b.onclick=sig;c.parentNode.append(b)};
   const sub=()=>{const d=document.createElement("div");c.append(d);return d};
   if(s.y==="p"){c.innerHTML=`<h2>${l.n}</h2>${T(s.t)}${s.g?s.g():""}<button class="p" id="nx">Siguiente</button>`;$("nx").onclick=sig}
   else if(s.y==="q"||s.y==="t"){const ops=s.o&&baraja(s.o);c.innerHTML=`<h2>${s.t}</h2>${s.tab?tab([s.a],null,4):""}${s.g?`<div class="diags">${s.g()}</div>`:""}${ops?`<div class="path">${ops.map((o,i)=>`<button data-k="${i}">${o}</button>`).join("")}</div>`:`<div id="bd">${board([],true,s.from||1)}</div>`}<div class="msg" id="fb" aria-live="polite"></div>`;let ya=false;salta("Saltar esta pregunta");
-   let fallos=0;const res=(ok,pista)=>{if(ya)return;const f=$("fb");f.className="msg "+(ok?"good":"bad");f.innerHTML=`${ok?"¡Bien!":pista||"Casi. Prueba otra vez."}<img class="mini" src="${ok?PEG.bien:PEG.uy}" alt="">`;if(!ok){errs++;fallos++;return}ya=true;espera(sig,800)};
-   c.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>res(ops[+b.dataset.k]===s.o[0]));const une=()=>c.querySelectorAll("[data-s]").forEach(r=>r.onclick=()=>{const a=+r.dataset.s,f=+r.dataset.f,[A,F]=s.a,bien=a===A&&(f===F||(F===0&&!s.tab));setTimeout(()=>pluck(freq(a,bien?F:f)),30);
-    const aire=F===0&&a===A?"Esa es la cuerda. El 0 es al aire: toca el trozo de la izquierda, fuera de la madera.":`Has tocado la ${a+1}ª cuerda${f?", traste "+f:" al aire"}. Busca la ${A+1}ª${F?", traste "+F:""}.`;if(!ya)$("bd").innerHTML=board(bien?[{s:A,f:F,t:"✓"}]:fallos>=1?[{s:a,f,t:"✕"},{s:A,f:F,t:"?"}]:[{s:a,f,t:"✕"}],true,s.from||1);res(bien,aire);une()});une()}
+   let fallos=0,ult="";const res=(ok,pista)=>{if(ya)return;const f=$("fb");if(ok){ya=true;f.className="msg good";f.innerHTML=fallos?`¡Eso es!${ult?`<div class="ex">${ult}</div>`:""}`:`¡Bien!<img class="mini" src="${PEG.bien}" alt="">`;fallos?sigue():espera(sig,800);return}
+    errs++;fallos++;ult=pista||"";f.className="msg bad";f.innerHTML=`Casi. Mira por qué:<div class="ex">${ult||"Vuelve a leer la pregunta con calma."}</div>${errs%3===0?`<div class="animo">${azar(FRASES.fallo)}</div>`:`<img class="mini" src="${PEG.uy}" alt="">`}`};
+   c.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.k],n=s.o.indexOf(o);if(n&&!ya)b.disabled=true;res(!n,n?s.ex?.[n-1]:"")});const une=()=>c.querySelectorAll("[data-s]").forEach(r=>r.onclick=()=>{const a=+r.dataset.s,f=+r.dataset.f,[A,F]=s.a,bien=a===A&&(f===F||(F===0&&!s.tab));setTimeout(()=>pluck(freq(a,bien?F:f)),30);
+    const dif=F-f,aire=a!==A?`Has tocado la ${a+1}ª cuerda. ${s.tab?"En la tablatura cada línea es una cuerda, y la de arriba es la 1ª. Cuenta líneas hasta el número":"Se cuentan desde la más fina, que aquí está arriba"}: es la ${A+1}ª.`:F===0?"La cuerda es esa. Pero el 0 quiere decir al aire, sin pisar: toca el trozo de la izquierda, fuera de la madera.":`La cuerda es esa. ${s.tab?"El número es el traste":"Eso es "+nota(a,f)+" y buscas "+nota(A,F)}: cuenta casillas desde la pieza clara. Está ${Math.abs(dif)} ${Math.abs(dif)===1?"casilla":"casillas"} más a la ${dif>0?"derecha":"izquierda"}.`;if(!ya)$("bd").innerHTML=board(bien?[{s:A,f:F,t:"✓"}]:fallos>=1?[{s:a,f,t:"✕"},{s:A,f:F,t:"?"}]:[{s:a,f,t:"✕"}],true,s.from||1);res(bien,aire);une()});une()}
   else if(s.y==="ch"){c.innerHTML=s.t?`<div class="profe"><img src="${CARA}" alt=""><span>${s.t}</span></div>`:"";acordeUI(sub(),s.c,sig)}
   else if(s.y==="cam"){c.innerHTML=`<h2>Un minuto de cambios</h2>`;cambioUI(sub(),s.a,s.b,s.meta);salta()}
   else if(s.y==="rit"||s.y==="pr"){c.innerHTML=`<h2>${s.y==="pr"?s.t:RIT[s.r][0]}</h2>${s.y==="rit"?T(s.t):""}`;toca(sub(),{seqs:[[s.y==="pr"?"Progresión":"Mantén el ritmo",s.y==="pr"?s.c:s.c]],rit:s.r,bpm:s.bpm});salta("Ya me sale. Seguir")}
   else if(s.y==="so"){c.innerHTML="";cancionUI(sub(),SONGS.find(x=>x.id===s.k));salta("Ya la he tocado. Seguir")}
-  else if(s.y==="mel"){c.innerHTML=T(s.t);meloUI(sub(),s.k,sig);salta("Saltar por ahora")}
+  else if(s.y==="mel"){c.innerHTML=T(s.t);meloUI(sub(),s.k,sig);if(DMEL[s.k]){const d=sub();d.innerHTML=`<div class="sabias"><b>¿Sabías que…?</b><p>${DMEL[s.k]}</p></div>`}salta("Saltar por ahora")}
   else if(s.y==="nt"){c.innerHTML=`<h2>Tu mapa del mástil</h2>${T(s.t)}`;notasUI(sub(),s.s,s.n,()=>errs++,sig);salta()}
+  else if(s.y==="sa"){c.innerHTML=`<div class="sabias"><b>${s.h}</b><p>${s.t}</p></div><button class="p" id="nx">Siguiente</button>`;$("nx").onclick=sig}
+  else if(s.y==="cg"){c.innerHTML=`<h2>Explora el mástil</h2>${T(s.t)}`;cagedUI(sub(),s.r,"E");sigue();$("nx").textContent="Seguir"}
   else if(s.y==="cons"){c.innerHTML=`<h2>Construye un acorde</h2>${T(s.t)}`;consUI(sub(),s.r,s.k);const b=document.createElement("button");b.className="p";b.id="nx";b.textContent="Seguir";b.onclick=sig;c.append(b)}
   else if(s.y==="oi"){c.innerHTML=`<h2>Entrena el oído</h2>${T(s.t)}`;oidoUI(sub(),s.k,s.n,sig)}
   else if(s.y==="comp"){c.innerHTML=`<h2>Compón la tuya</h2>`;componer(sub());salta()}};
  paso()}
 function win(l,errs){corta();const first=!st.done.includes(l.id),pts=first?Math.max(10,20-errs*2):5,antes=LOGROS.filter(x=>x[3]()).length;if(first)st.done.push(l.id);gana(pts);const nv=LOGROS.filter(x=>x[3]()).slice(0),nuevo=nv.length>antes,fin=LECS.every(x=>x.niv!==l.niv||st.done.includes(x.id));
- m.innerHTML=`<div class="card fiesta"><img src="${first&&!errs?PEG.crack:PEG.bien}" alt="Tu profe celebrando"><h1>${fin&&first?N[l.niv].extra?"¡Extra completado!":`¡Nivel ${l.niv+1} completado!`:"¡Conseguido!"}</h1><p>+${pts} estrellas · racha de ${st.streak} ${st.streak===1?"día":"días"}${nuevo?"<br>🏅 Logro nuevo en Practicar":""}</p><button class="p" id="bk">Seguir</button></div>`;$("bk").onclick=()=>{if(fin&&first&&nivel<N.length-1)nivel=l.niv+1;go(0)};
+ m.innerHTML=`<div class="card fiesta"><img src="${first&&!errs?PEG.crack:PEG.bien}" alt="Tu profe celebrando"><h1>${fin&&first?N[l.niv].extra?"¡Extra completado!":`¡Nivel ${l.niv+1} completado!`:"¡Conseguido!"}</h1><p>+${pts} estrellas · racha de ${st.streak} ${st.streak===1?"día":"días"}${nuevo?"<br>🏅 Logro nuevo en Practicar":""}</p><div class="animo">${azar(FRASES[l.niv<3?"ini":"mas"])}</div><button class="p" id="bk">Seguir</button></div>`;$("bk").onclick=()=>{if(fin&&first&&nivel<N.length-1)nivel=l.niv+1;go(0)};
  for(let k=0;k<50;k++){const c=document.createElement("i");c.className="conf";c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 85% 58%);animation-delay:${Math.random()*.6}s`;document.body.append(c);setTimeout(()=>c.remove(),3000)}}
 /* ---------- canciones ---------- */
-function cancionUI(caja,s){const u=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(s.t+" "+(s.a||"")+q);caja.innerHTML=`<h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.capo?` · cejilla en el traste ${+s.capo}`:" · sin cejilla"}</small>${s.n?`<div class="profe"><img src="${CARA}" alt=""><span>${esc(s.n)}</span></div>`:""}<div></div>${s.letra?`<pre class="letra">${esc(s.letra)}</pre>`:""}<p><a href="${u("")}" target="_blank" rel="noopener">Escuchar en YouTube</a></p>`;toca(caja.children[s.n?3:2],{seqs:s.s,rit:s.rit,bpm:s.bpm,capo:+s.capo||0})}
+const epoca=e=>!e?"":e>=2010?"Actual":e>=2000?"Años 2000":e>=1990?"Años 90":e>=1980?"Años 80":"Clásico";
+function cancionUI(caja,s){const u=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(s.t+" "+(s.a||"")+q);caja.innerHTML=`<h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.e?" · "+epoca(s.e):""}${s.capo?` · cejilla en el traste ${+s.capo}`:" · sin cejilla"}</small>${s.n?`<div class="profe"><img src="${CARA}" alt=""><span>${esc(s.n)}</span></div>`:""}<div></div>${s.letra?`<pre class="letra">${esc(s.letra)}</pre>`:""}<p><a href="${u("")}" target="_blank" rel="noopener">Escuchar en YouTube</a></p>${s.cu?`<div class="sabias"><b>¿Sabías que…?</b><p>${s.cu}</p></div>`:""}`;toca(caja.children[s.n?3:2],{seqs:s.s,rit:s.rit,bpm:s.bpm,capo:+s.capo||0})}
 const sabe=s=>[...new Set(s.s.flatMap(x=>x[1].split(/\s+/).map(y=>y.replace(/:\d+$/,""))))].filter(c=>!st.ac[c]);
 let filtro="todas";
-function canciones(){const mk=(s,k)=>{const f=sabe(s);return `<button data-c="${k}"><span>${esc(s.t)}<small>${esc(s.a)}</small></span><span class="fin2">${st.can[s.id]?"✓ tocada<br>":""}${f.length?"te faltan "+f.length:"la puedes tocar"}</span></button>`};
- const L=SONGS.filter(s=>filtro==="todas"||(filtro==="puedo"?!sabe(s).length:/Aitana/.test(s.a)));
- m.innerHTML=`<div class="card"><h2>Canciones</h2><div class="opt">${[["todas","Todas"],["puedo","Puedo tocarlas"],["aitana","Aitana"]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filtro===k}">${n}</button>`).join("")}</div>${L.length?"":"<p>Marca acordes como practicados y aparecerán aquí las canciones que ya puedes tocar.</p>"}<div class="lista">${L.map(s=>mk(s,s.id)).join("")}</div></div><div class="card"><h2>Mis canciones</h2><p>Guarda aquí las tuyas, con acordes y letra.</p><div class="lista">${st.mias.map((s,i)=>mk(s,"m"+i)).join("")}</div><button class="p" id="nueva">Añadir canción</button></div><p><small>Los acordes son versiones para aprender. Pueden variar un poco respecto al disco, y el tempo es de práctica.</small></p>`;
+function canciones(){const mk=(s,k)=>{const f=sabe(s);return `<button data-c="${k}"><span>${esc(s.t)}<small>${esc(s.a)}${s.e?" · "+epoca(s.e):""}</small></span><span class="fin2">${st.can[s.id]?"✓ tocada<br>":""}${f.length?"te faltan "+f.length:"la puedes tocar"}</span></button>`};
+ const FI={todas:()=>true,puedo:s=>!sabe(s).length,hoy:s=>s.e>=2010,aitana:s=>/Aitana/.test(s.a),beatles:s=>/Beatles/.test(s.a),d80:s=>s.e>=1980&&s.e<1990,d90:s=>s.e>=1990&&s.e<2000,d00:s=>s.e>=2000&&s.e<2010};const L=SONGS.filter(FI[filtro]).sort((a,b)=>a.v-b.v);
+ m.innerHTML=`<div class="card"><h2>Canciones</h2><div class="opt">${[["todas","Todas"],["puedo","Puedo tocarlas"],["hoy","Actuales"],["aitana","Aitana"],["beatles","Beatles"],["d80","Años 80"],["d90","Años 90"],["d00","Años 2000"]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filtro===k}">${n}</button>`).join("")}</div>${L.length?"":"<p>Marca acordes como practicados y aparecerán aquí las canciones que ya puedes tocar.</p>"}<div class="lista">${L.map(s=>mk(s,s.id)).join("")}</div></div><div class="card"><h2>Mis canciones</h2><p>Guarda aquí las tuyas, con acordes y letra.</p><div class="lista">${st.mias.map((s,i)=>mk(s,"m"+i)).join("")}</div><button class="p" id="nueva">Añadir canción</button></div><p><small>Los acordes son versiones para aprender. Pueden variar un poco respecto al disco, y el tempo es de práctica.</small></p>`;
  m.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;canciones()});$("nueva").onclick=()=>editar();
  m.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const k=b.dataset.c,mia=/^m\d+$/.test(k),s=mia?st.mias[+k.slice(1)]:SONGS.find(x=>x.id===k),c=abre("Canción","",()=>go(1));const d=document.createElement("div");c.append(d);cancionUI(d,s);const y=document.createElement("button");y.className="ancho";y.textContent=st.can[s.id]?"Tocada ✓":"Marcar como tocada";y.onclick=()=>{if(!st.can[s.id]){st.can[s.id]=1;gana(10)}y.textContent="Tocada ✓"};c.append(y);
   if(mia){const e=document.createElement("button");e.className="sec";e.textContent="Editar o borrar";e.onclick=()=>editar(+k.slice(1));c.append(e)}})}
@@ -545,12 +820,12 @@ function tuner(){let sel=5,auto=true,suave=0;m.innerHTML=`<div class="card"><h2>
  $("st").onclick=()=>{if(mic){stopMic();$("st").textContent="Encender micrófono";return}listen(hz=>{const f=$("fb");if(!f||!hz)return;if(auto){const s=STR.reduce((a,x,i)=>Math.abs(Math.log2(hz/x[2]))<Math.abs(Math.log2(hz/STR[a][2]))?i:a,0);if(s!==sel){suave=0;pick(s)}}const c0=1200*Math.log2(hz/STR[sel][2]);suave=Math.abs(c0-suave)>40?c0:suave*.6+c0*.4;const c=suave;$("ag").style.left=`calc(${50+Math.max(-50,Math.min(50,c))}% - 4px)`;
   const ok=Math.abs(c)<7;f.className="msg "+(ok?"good":"bad");const im=$("oido"),u=ok?PEG.bien:PEG.aver;if(im.src!==u)im.src=u;f.textContent=ok?"Afinada ✔":c<0?"Baja: aprieta un poco la clavija":"Alta: afloja un poco la clavija"},t=>{const f=$("fb");if(f)f.textContent=t}).then(()=>{if(mic&&$("st"))$("st").textContent="Apagar micrófono"})}}
 /* ---------- practicar ---------- */
-const nAc=()=>Object.keys(st.ac).length,maxRec=()=>Math.max(0,...Object.values(st.rec)),nivOk=i=>LECS.every(l=>l.niv!==i||st.done.includes(l.id));
+const nAc=()=>Object.keys(st.ac).filter(c=>CH[c]).length,maxRec=()=>Math.max(0,...Object.values(st.rec)),nivOk=i=>LECS.every(l=>l.niv!==i||st.done.includes(l.id));
 const LOGROS=[["🎸","Primera lección","",()=>st.done.length>0],["🔥","3 días seguidos","",()=>st.streak>=3||st.r3],["🌋","7 días seguidos","",()=>st.streak>=7||st.r7],["✋","5 acordes","",()=>nAc()>=5],["🖐️","15 acordes","",()=>nAc()>=15],["⚡","30 cambios por minuto","",()=>maxRec()>=30],["🎤","5 canciones tocadas","",()=>Object.keys(st.can).length>=5],["💪","El Fa","",()=>!!st.ac.F],["✍️","Canción propia","",()=>st.mias.length>0],["🥉","Nivel 3 completo","",()=>nivOk(2)],["🥈","Nivel 6 completo","",()=>nivOk(5)],["🥇","Curso completo","",()=>N.every((n,i)=>n.extra||nivOk(i))]];
 const RETOS=[["Diez minutos sin parar entre Am y E","cam:Am:E"],["Aprende un acorde nuevo de la lista","acordes"],["Toca una canción entera con solo metrónomo","songs"],["Cinco minutos de araña, muy lento","mel:arana"],["Sube 5 ppm tu rasgueo favorito","ritmo"],["Acierta 8 de 10 en el oído","oido"],["Graba un audio tuyo y escúchalo","songs"]];
 function practicar(){if(st.streak>=3)st.r3=1;if(st.streak>=7)st.r7=1;const hoy=Math.floor(st.dias[day(0)]||0),r=RETOS[new Date().getDay()],sem=[-6,-5,-4,-3,-2,-1,0].map(o=>[new Date(Date.now()+o*864e5).toLocaleDateString("es-ES",{weekday:"narrow"}),day(o) in st.dias]);
- m.innerHTML=`<div class="card"><h2>Hoy</h2><p>${hoy} de 10 minutos</p><div class="prog"><i style="width:${Math.min(100,hoy*10)}%"></i></div><div class="dias">${sem.map(([d,ok])=>`<span class="${ok?"ok":""}">${d}</span>`).join("")}</div><div class="profe"><img src="${CARA}" alt=""><span><b>Reto del día:</b> ${r[0]}</span></div><button class="p" id="reto">Ir al reto</button></div>
- <div class="rejilla">${[["acordes","Acordes",`${nAc()} de ${Object.keys(CH).length} practicados`],["cambios","Cambios","Un minuto, tu récord"],["ritmo","Rasgueos","Con guitarra o metrónomo"],["metro","Metrónomo","De 40 a 200 ppm"],["mastil","Mástil","Oye y busca notas"],["melos","Melodías","Tablaturas y escalas"],["oido","Oído","Mayor, menor y más"],["quintas","Círculo de quintas","Tonos y sus acordes"],["cons","Construir acordes","Qué notas lleva cada uno"],["trans","Transportar","Cambia de tono"],["comp","Componer","Crea tu progresión"],["glos","Diccionario","Palabras de guitarra"],["cuida","Cuida la guitarra","Cuerdas, uñas y manos"]].map(([k,n,d])=>`<button data-h="${k}">${n}<small>${d}</small></button>`).join("")}</div>
+ m.innerHTML=`<div class="card"><h2>Hoy</h2><p>${hoy} de 10 minutos</p><div class="prog"><i style="width:${Math.min(100,hoy*10)}%"></i></div><div class="dias">${sem.map(([d,ok])=>`<span class="${ok?"ok":""}">${d}</span>`).join("")}</div><div class="profe"><img src="${CARA}" alt=""><span><b>Reto del día:</b> ${r[0]}</span></div><div class="animo">${FRASES[nivel<3?"ini":"mas"][new Date().getDate()%10]}</div><button class="p" id="reto">Ir al reto</button></div>
+ <div class="rejilla">${[["acordes","Acordes",`${nAc()} de ${Object.keys(CH).length} practicados`],["cambios","Cambios","Un minuto, tu récord"],["ritmo","Rasgueos","Con guitarra o metrónomo"],["metro","Metrónomo","De 40 a 200 ppm"],["mastil","Mástil","Oye y busca notas"],["melos","Melodías","Tablaturas y escalas"],["oido","Oído","Mayor, menor y más"],["quintas","Círculo de quintas","Tonos y sus acordes"],["cons","Construir acordes","Qué notas lleva cada uno"],["cg","CAGED","Un acorde en cinco sitios"],["curi","¿Sabías que…?","Curiosidades de las canciones"],["trans","Transportar","Cambia de tono"],["comp","Componer","Crea tu progresión"],["glos","Diccionario","Palabras de guitarra"],["cuida","Cuida la guitarra","Cuerdas, uñas y manos"]].map(([k,n,d])=>`<button data-h="${k}">${n}<small>${d}</small></button>`).join("")}</div>
  <div class="card"><h2>Logros</h2><div class="logros">${LOGROS.map(([i,n,,f])=>`<div class="${f()?"ok":""}"><b>${i}</b>${n}</div>`).join("")}</div></div>`;
  m.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>HERR[b.dataset.h]());$("reto").onclick=()=>{const [k,a,b]=r[1].split(":");k==="cam"?HERR.cambios(a,b):k==="mel"?HERR.melos(a):k==="songs"?go(1):HERR[k]()}}
 const atr=()=>go(3);
@@ -571,6 +846,8 @@ const HERR={
  quintas(i=0){const c=abre("Círculo de quintas","",atr),t=LET.indexOf(QUI[i]),g=[[0,""],[2,"m"],[4,"m"],[5,""],[7,""],[9,"m"]].map(([n,x])=>LET[(t+n)%12]+x);c.innerHTML=`${circulo(i,true)}<h3>Acordes de ${QE[i]} mayor</h3><div class="acs">${g.map((x,j)=>`<span>${["I","ii","iii","IV","V","vi"][j]} · ${x}</span>`).join("")}</div><div class="diags">${g.map(x=>CH[x]?diag(x):"").join("")}</div><p>Pulsa otro tono del círculo. Las tonalidades con bemoles aparecen con su sostenido equivalente: A# es Sib.</p><button class="p" id="qo">Oír I-IV-V-I</button>`;const son=(n,w)=>[0,4,7,12].forEach((x,j)=>pluck(130.81*2**((t+n+x-(t+n>11?12:0))/12),w+j*.02,.3,1));$("qo").onclick=()=>{const w=ahora()+.05;[0,5,7,0].forEach((n,j)=>son(n,w+j*.9))};
   c.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>HERR.quintas(+e.dataset.t))},
  cons(){const c=abre("Construir acordes","<div></div>",atr);consUI(c.firstChild,"C","")},
+ cg(){const c=abre("CAGED","<div></div>",atr);cagedUI(c.firstChild,"C","A")},
+ curi(){abre("¿Sabías que…?",`<h3>Los Beatles</h3>${BEA.map(x=>`<p>${x[2]}</p>`).join("")}<h3>Las canciones</h3>${[...SONGS].filter((s,i,a)=>s.cu&&a.findIndex(z=>z.a===s.a&&z.e===s.e&&z.t.startsWith(s.t.split(",")[0]))===i).sort((a,b)=>b.e-a.e).map(s=>`<p><b>${esc(s.t)}</b>, ${esc(s.a)}. ${s.cu}</p>`).join("")}`,atr)},
  trans(){let n=0;const c=abre("Transportar",`<label class="campo">Acordes de la canción<input type="text" id="t1" autocapitalize="off" value="Bm A Em G"></label><h3>Mover semitonos</h3><div class="row"><button id="t2">−1</button><button id="t3" disabled>0</button><button id="t4">+1</button></div><h3>Resultado</h3><div class="acs" id="t5"></div><div class="msg" id="t6"></div>`,atr);const pin=()=>{const r=$("t1").value.trim().split(/\s+/).filter(Boolean).map(x=>transp(x,n));$("t3").textContent=(n>0?"+":"")+n;$("t5").innerHTML=r.map(x=>`<span>${esc(x)}</span>`).join("");$("t6").textContent=n<0?`Con cejilla en el traste ${-n} suena como el original.`:n>0?`Con cejilla en el traste ${12-n} suena como el original.`:""};$("t1").oninput=pin;$("t2").onclick=()=>{n=Math.max(-11,n-1);pin()};$("t4").onclick=()=>{n=Math.min(11,n+1);pin()};pin()},
  comp(){componer(abre("Componer","",atr))},
  glos(){abre("Diccionario",[["Acorde","Varias notas que suenan a la vez."],["Arpegio","Las notas del acorde, una tras otra."],["Cejilla","Pinza para el mástil. También el índice cuando pisa varias cuerdas."],["Clavija","La pieza que tensa y afina la cuerda."],["Compás","Grupo de pulsos, casi siempre cuatro."],["Corchea","Media parte de un pulso: 1 y 2 y."],["Grado","La posición de un acorde en su tono: I, IV, V."],["Ligado","Dos notas con una sola pulsación."],["Pentatónica","Escala de cinco notas."],["ppm","Pulsos por minuto. Mide la velocidad."],["Puente","Donde se atan las cuerdas, en la caja."],["Relativo menor","El tono menor que comparte notas con uno mayor. El de Do es La menor."],["Semitono","Un traste."],["Tablatura","Dibujo de seis líneas con números de traste."],["Tono","Dos trastes. También, la nota base de una canción."],["Traste","Cada tira de metal del mástil y su casilla."]].map(([a,b])=>`<p><b>${a}.</b> ${b}</p>`).join(""),atr)},
