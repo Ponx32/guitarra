@@ -168,7 +168,7 @@ button.zona{position:absolute;padding:0;margin:0;border:0;border-radius:8px;back
 .cab.met{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:0}.cab.met button{font-size:14px;font-weight:700;padding:9px 12px;white-space:nowrap;min-height:44px}.cab.met .prog{min-width:24px}
 .pieM{display:flex;gap:10px;margin-top:14px}.pieM button{flex:1;min-width:0}
 @media(max-width:420px){nav{gap:1px;padding-left:4px;padding-right:4px}nav button{font-size:10.5px;padding:6px 0;min-width:0}}
-#n5{color:#c2183a;font-weight:800}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #n5{color:#ff8fa3}}:root[data-theme="dark"] #n5{color:#ff8fa3}
+#n5{color:color-mix(in srgb,var(--marca) 45%,var(--fg));font-weight:800}
 /* DEMASIAO: la misma app sin color propio. El color lo ponen los acordes */
 body.dem{--bgv:var(--bg);background:var(--bgv);color:var(--fg);transition:background-color .16s}
 body.dem:not([data-f="curso"]){--bg:#f3f5f6;--card:#fff;--fg:#12222b;--mute:#4d5f69;--line:#dbe2e6}
@@ -913,7 +913,7 @@ const ESTILOS={moderno:["Moderno","18px",'"Sora"','"Sora"'],divertido:["Divertid
 const letras=Object.entries(ESTILOS).map(([k,e])=>[k,e[0]]),ESQ=[["auto","Según la letra"],["recta","Rectas"],["suave","Suaves"],["redonda","Redondas"]];
 /* valores de fábrica y opciones de cada ajuste */
 const C0={color:"#0fbfa6",tema:"light",estilo:"divertido",esq:"auto",portada:"nivel",talla:"1",frases:"si",vol:"1",meta:"10",zurda:"false"};
-const D0={marca:"#ff3b5c",boton:"tinta",fondo:"auto",letra:"igual",esq:"igual",luz:"62",entrada:"siempre",camino:"siempre",ritmo:"normal",modo:"auto"};
+const D0={marca:"#ffd21f",boton:"tinta",fondo:"auto",letra:"cartel",esq:"igual",luz:"85",entrada:"siempre",camino:"siempre",ritmo:"normal",modo:"gn"};
 const CO={tema:[["light","Claro"],["dark","Oscuro"],["auto","Automático"]],estilo:letras,esq:ESQ,portada:[["nivel","Un color por lección"],["color","Todo en mi color"]],talla:[["1","Normal"],["1.08","Grande"],["1.16","Muy grande"]],frases:[["si","Sí"],["no","No"]],vol:[["0.45","Bajo"],["0.7","Medio"],["1","Alto"]],meta:[["5","5 min"],["10","10 min"],["15","15 min"],["20","20 min"]],zurda:[["false","Diestra"],["true","Zurda"]]};
 const DO={boton:[["tinta","Tinta"],["marca","Color del rótulo"],["curso","El del curso"]],fondo:[["auto","Neutro"],["papel","Papel"],["noche","Noche"],["negro","Negro"],["curso","El del curso"]],letra:[["igual","La del curso"],...letras],esq:[["igual","Las del curso"],...ESQ],luz:[["0","Apagado"],["35","Suave"],["62","Normal"],["85","A tope"]],entrada:[["siempre","Siempre"],["dia","Una vez al día"],["nunca","Nunca"]],camino:[["siempre","Completo"],["corto","Solo la casa"],["nunca","Nada"]],ritmo:[["normal","Normal"],["lento","Lento"]],modo:[["auto","Según la ficha"],["g","Grados"],["n","Notas"],["gn","Las dos"]]};
 const esCol=x=>/^#[0-9a-f]{6}$/i.test(x||"");
@@ -1268,7 +1268,7 @@ function importa(txt){try{const o=JSON.parse(txt);if(o.app!=="primeros-acordes"|
   etab=2;settings();avisa("Progreso recuperado.")}catch(e){avisa("Eso no es una copia de esta app.",1)}}
 /* ---------- editor de estilo y ajustes ---------- */
 const PC=[["Menta",{}],["Playa",{color:"#38b6ff",estilo:"moderno"}],["Atardecer",{color:"#ff6b6b",portada:"color"}],["Noche",{color:"#8b6cf6",tema:"dark",estilo:"moderno"}],["Libreta",{color:"#ffa62b",estilo:"cuaderno"}],["Cartel",{color:"#8bd12f",estilo:"cartel",portada:"color"}]];
-const PD=[["Tinta",{}],["Papel",{fondo:"papel",letra:"clasico"}],["Concierto",{fondo:"noche",letra:"moderno",boton:"marca",luz:"85"}],["Cartel",{marca:"#ffd21f",letra:"cartel",luz:"85"}],["Cuaderno",{marca:"#2f4bd8",fondo:"papel",letra:"cuaderno",luz:"35"}],["Cómic",{marca:"#29b8e8",letra:"comic"}]];
+const PD=[["Cartel",{}],["Tinta",{}],["Papel",{fondo:"papel",letra:"clasico"}],["Concierto",{fondo:"noche",letra:"moderno",boton:"marca",luz:"85"}],["Cuaderno",{marca:"#2f4bd8",fondo:"papel",letra:"cuaderno",luz:"35"}],["Cómic",{marca:"#29b8e8",letra:"comic"}]].map(([n,o],i)=>[n,i?{marca:"#ff3b5c",boton:"tinta",fondo:"auto",letra:"igual",esq:"igual",luz:"62",...o}:o]);
 const COLS=[["#0fbfa6","Menta"],["#ff6b6b","Coral"],["#38b6ff","Cielo"],["#8bd12f","Lima"],["#8b6cf6","Lavanda"],["#ffa62b","Mango"]],MARC=[["#ff3b5c","Rojo"],["#e0218a","Fucsia"],["#2f4bd8","Añil"],["#29b8e8","Azul"],["#ffd21f","Amarillo"],["#12222b","Tinta"]];
 const EST={c:["color","tema","estilo","esq","portada"],d:["marca","boton","fondo","letra","esq","luz"]};
 let etab=0,dtabE=0;
